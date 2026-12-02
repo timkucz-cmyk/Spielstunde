@@ -1,0 +1,116 @@
+/* =========================================================
+   Spielstunde - vier Designs (Entwuerfe aus Claude Design)
+   Umschalten: Startseite oben rechts, gespeichert im Browser.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&family=Caveat:wght@600;700&family=Patrick+Hand&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap");
+
+/* ---------- 1 Studio: hell, ruhig, plakativ ---------- */
+body[data-theme="studio"] {
+  --bg: #f4f2ec; --bg-2: #ffffff; --bg-3: #ecebe6; --fg: #16171a; --fg-2: #474b52; --fg-3: #6b7078; --linie: #dcdbd5;
+  --akzent: #d9462b; --akzent-fg: #ffffff; --akzent-2: #2774a8; --ok: #2f8f55;
+  --kopf-bg: #16171a;
+}
+
+/* ---------- 2 Arcade: dunkle Spielshow mit Neon ---------- */
+body[data-theme="arcade"] {
+  --bg: #0d0822; --bg-2: #1a1238; --bg-3: #261c4d; --fg: #f4f0ff; --fg-2: #d8d0f5; --fg-3: #9b8cd9; --linie: #3a2f6b;
+  --akzent: #ff3dc8; --akzent-fg: #1a0420; --akzent-2: #3ef0ff; --ok: #39ff8c; --fehler: #ff5470;
+  --kopf-bg: radial-gradient(circle at 70% 0%, #3a1670 0%, #140a2e 60%, #07051a 100%);
+  --kopf-fg-2: #b9aee6;
+  --schrift: "Rubik", system-ui, sans-serif; --schrift-titel: "Bungee", "Rubik", sans-serif; --titel-gewicht: 400; --titel-abstand: 0;
+  --karte-schatten: 0 0 0 1px rgba(62,240,255,.35), 0 0 30px rgba(62,240,255,.15);
+  background: radial-gradient(circle at 70% 0%, #2a1258 0%, #0d0822 50%, #07051a 100%) fixed;
+}
+body[data-theme="arcade"] .spiel-titel, body[data-theme="arcade"] .titel { text-shadow: 0 0 22px rgba(255,61,200,.7); }
+body[data-theme="arcade"] .team-chip { background: rgba(10,6,30,.75); border: 2px solid var(--team); box-shadow: 0 0 16px var(--team), inset 0 0 12px color-mix(in srgb, var(--team) 40%, transparent); }
+body[data-theme="arcade"] .team-chip .chip-name { color: var(--team); text-transform: uppercase; letter-spacing: .05em; }
+body[data-theme="arcade"] .eintrag-karte, body[data-theme="arcade"] .auftrag-karte { border: 2px solid rgba(62,240,255,.6); }
+body[data-theme="arcade"] .begriff-karte { background: #07051a; border: 2px solid var(--akzent); box-shadow: 0 0 40px rgba(255,61,200,.35); color: #fff; }
+body[data-theme="arcade"] .btn-sekundaer { background: var(--akzent-2); color: #07051a; border-color: var(--akzent-2); }
+body[data-theme="arcade"] .spiel-kopf { border-bottom-color: var(--akzent-2); }
+body[data-theme="arcade"] .btn, body[data-theme="arcade"] .seg, body[data-theme="arcade"] .chip { border-radius: 12px; }
+
+/* ---------- 3 Kreidetafel: Schulnostalgie ---------- */
+body[data-theme="kreide"] {
+  --bg: #2d4a3a; --bg-2: #355644; --bg-3: #3f6450; --fg: #f3f1e7; --fg-2: #dfe6df; --fg-3: #b4c4b8; --linie: rgba(243,241,231,.35);
+  --akzent: #ffe58a; --akzent-fg: #2d4a3a; --akzent-2: #a9d8ff; --ok: #b8f0c0; --fehler: #ffb3c7;
+  --kopf-bg: #243d30; --kopf-fg-2: #c9d6cc;
+  --schrift: "Patrick Hand", "Comic Sans MS", sans-serif; --schrift-titel: "Caveat", cursive; --titel-gewicht: 700; --titel-abstand: 0;
+  --karte-schatten: none; --radius: 18px 10px 22px 12px;
+  background: radial-gradient(ellipse at 30% 20%, #3c5e4a 0%, #2d4a3a 55%, #243d30 100%) fixed;
+  border: 14px solid #7a4f2c; min-height: 100vh; box-sizing: border-box;
+}
+body[data-theme="kreide"] .titel, body[data-theme="kreide"] .spiel-titel { color: #ffe58a; font-size: clamp(54px, 7vw, 96px); }
+body[data-theme="kreide"] .eintrag-frage, body[data-theme="kreide"] .auftrag-text, body[data-theme="kreide"] .begriff-text { font-size: clamp(40px, 5vw, 72px); }
+body[data-theme="kreide"] .eintrag-karte, body[data-theme="kreide"] .auftrag-karte, body[data-theme="kreide"] .schritt, body[data-theme="kreide"] .wahl-karte { background: transparent; border: 3px solid rgba(243,241,231,.75); }
+body[data-theme="kreide"] .begriff-karte { background: transparent; border: 3px dashed rgba(243,241,231,.75); color: var(--fg); }
+body[data-theme="kreide"] .team-chip { background: transparent; border-bottom: 3px solid var(--team); border-radius: 0; }
+body[data-theme="kreide"] .team-chip .chip-name { color: var(--team); font-family: "Caveat", cursive; font-size: 26px; }
+body[data-theme="kreide"] .loesung { background: transparent; border: 0; border-bottom: 4px solid var(--ok); border-radius: 0; color: var(--ok); }
+body[data-theme="kreide"] .loesung b { font-size: 52px; }
+body[data-theme="kreide"] .btn-sekundaer { background: var(--fg); color: #2d4a3a; }
+body[data-theme="kreide"] .spiel-kopf { border-bottom: 2px dashed var(--linie); }
+body[data-theme="kreide"] .ablauf, body[data-theme="kreide"] .start-fuss { background: transparent; }
+body[data-theme="kreide"] .team-karte { background: transparent; }
+
+/* ---------- 4 Stadion: Sportuebertragung ---------- */
+/* Stadion – Feinschliff (Claude Design, Seite „Stadion – Feinschliff“):
+   TV-Grafik, Nachtblau, ein Akzent (Weiss), Neon-Teamfarben, helle Fragekarte, Punkte als Bauchbinde unten */
+body[data-theme="stadion"] {
+  --bg: #0e1a2b; --bg-2: #13243a; --bg-3: #1c3149; --fg: #eef3f5; --fg-2: #c6d2d8; --fg-3: #8aa0ad; --linie: #2a3f57;
+  --akzent: #ffffff; --akzent-fg: #070d12; --akzent-2: #00e5ff; --ok: #3ddc84; --fehler: #ff4b4b;
+  --kopf-bg: #070d12; --kopf-fg-2: #8aa0ad;
+  --schrift: "Barlow", system-ui, sans-serif; --schrift-titel: "Barlow Condensed", sans-serif; --titel-gewicht: 800; --titel-trans: uppercase; --titel-abstand: 0;
+  --radius: 0; --radius-klein: 0; --karte-schatten: none;
+  background: linear-gradient(180deg, #0a1422 0%, #11223a 100%) fixed;
+}
+/* Aufbau: Buehne oben, Punkte-Bauchbinde unten (bleibt sichtbar) */
+body[data-theme="stadion"] #turnier:not([hidden]) { display: flex; flex-direction: column; min-height: 100vh; }
+body[data-theme="stadion"] .turnier-rahmen { flex: 1; min-height: 0; }
+body[data-theme="stadion"] .punkteleiste { order: 2; position: sticky; top: auto; bottom: 0; background: linear-gradient(180deg, transparent, #0a1422 35%); padding: 14px 28px 18px; gap: 0; overflow: visible; }
+body[data-theme="stadion"] .team-chip { min-width: 0; transform: skewX(-8deg); background: #070d12; color: #fff; border-radius: 0; border-top: 6px solid var(--team); border-right: 1px solid #1f3240; padding: 8px 18px; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+body[data-theme="stadion"] .team-chip > * { transform: skewX(8deg); }
+body[data-theme="stadion"] .team-chip .chip-platz { display: flex; flex-direction: column; align-items: center; line-height: 1; grid-row: span 2; }
+body[data-theme="stadion"] .chip-platz b { font-family: "Barlow Condensed", sans-serif; font-size: 20px; color: #8aa0ad; }
+body[data-theme="stadion"] .chip-platz i { font-style: normal; font-size: 13px; color: #8aa0ad; }
+body[data-theme="stadion"] .chip-platz i.hoch { color: #5fd35f; } body[data-theme="stadion"] .chip-platz i.runter { color: #ff5a52; }
+body[data-theme="stadion"] .team-chip .chip-name { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase; }
+body[data-theme="stadion"] .team-chip .chip-punkte { color: #fff; font-size: 52px; }
+body[data-theme="stadion"] .team-chip .chip-knoepfe { grid-column: 2; }
+body[data-theme="stadion"] .team-chip.fuehrt { box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 -3px 0 #fff; }
+/* Programm-Spalte */
+body[data-theme="stadion"] .ablauf { background: rgba(7,13,18,.72); border-right: 0; margin: 18px 0 18px 28px; align-self: start; }
+body[data-theme="stadion"] .ablauf-punkt { border-radius: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 19px; text-transform: uppercase; }
+body[data-theme="stadion"] .ablauf-punkt.aktuell { background: #fff; color: #070d12; }
+body[data-theme="stadion"] .ablauf-icon { border-radius: 0; background: transparent; }
+body[data-theme="stadion"] .ablauf-zu-leiste .btn { background: #070d12; color: #fff; border-color: #fff; }
+/* Live-Zeile */
+body[data-theme="stadion"] .live-zeile { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+body[data-theme="stadion"] .live-plakette { display: flex; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 20px; text-transform: uppercase; }
+body[data-theme="stadion"] .live-plakette b { background: #fff; color: #070d12; padding: 4px 12px; }
+body[data-theme="stadion"] .live-plakette span { background: #070d12; padding: 4px 14px; }
+body[data-theme="stadion"] .live-fortschritt { flex: 1; display: flex; justify-content: center; gap: 6px; }
+body[data-theme="stadion"] .live-fortschritt i { width: 32px; height: 8px; background: #2f4352; transform: skewX(-20deg); }
+body[data-theme="stadion"] .live-fortschritt i.fertig { background: #8aa0ad; } body[data-theme="stadion"] .live-fortschritt i.jetzt { background: #fff; }
+body[data-theme="stadion"] .live-uhr { display: flex; flex-direction: column; align-items: flex-end; font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.05; }
+body[data-theme="stadion"] .live-uhr b { font-size: 22px; } body[data-theme="stadion"] .live-uhr small { font-size: 13px; letter-spacing: .1em; color: #8aa0ad; }
+/* Buehne */
+body[data-theme="stadion"] .spiel-titel { font-style: italic; font-size: clamp(48px, 6vw, 88px); }
+body[data-theme="stadion"] .spiel-kopf { border-bottom: 0; }
+body[data-theme="stadion"] .eintrag-karte, body[data-theme="stadion"] .auftrag-karte { background: #f4f7f2; color: #0e1a24; border-left: 10px solid var(--akzent); }
+body[data-theme="stadion"] .eintrag-frage, body[data-theme="stadion"] .auftrag-text { text-transform: uppercase; }
+body[data-theme="stadion"] .eintrag-text { background: #e4e9ec; color: #0e1a24; }
+body[data-theme="stadion"] .auftrag-vor { color: #3b4d58; }
+body[data-theme="stadion"] .loesung { background: #070d12; border: 2px solid #fff; color: #fff; }
+body[data-theme="stadion"] .loesung span { color: #c6d2d8; }
+body[data-theme="stadion"] .begriff-karte { background: #070d12; color: #fff; border: 2px solid #fff; border-radius: 0; }
+body[data-theme="stadion"] .btn, body[data-theme="stadion"] .chip, body[data-theme="stadion"] .seg, body[data-theme="stadion"] .seg-btn, body[data-theme="stadion"] .team-btn, body[data-theme="stadion"] .uhr { border-radius: 0; }
+body[data-theme="stadion"] .btn-primaer { transform: skewX(-10deg); font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 19px; }
+body[data-theme="stadion"] .btn-sekundaer { background: transparent; color: #fff; border-color: #fff; }
+body[data-theme="stadion"] .uhr { background: #070d12; border: 2px solid #fff; }
+body[data-theme="stadion"] .uhr-zeit { color: #fff; }
+body[data-theme="stadion"] .team-btn { background: #070d12; color: #fff; border: 0; border-left: 8px solid var(--team); transform: skewX(-10deg); font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; }
+body[data-theme="stadion"] .team-btn.an { background: var(--team); color: #070d12; }
+body[data-theme="stadion"] .zf-rahmen { border-radius: 0; }
+body[data-theme="stadion"] .buehne { padding-bottom: 140px; }
+body[data-theme="stadion"] .zeichen-overlay { background: #0a1422; }

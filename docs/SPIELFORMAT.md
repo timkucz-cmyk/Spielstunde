@@ -1,0 +1,57 @@
+# Spielformat – so wird ein Spiel angelegt
+
+Jedes Spiel ist **eine Datei** `spiele/<id>.js` und wird in `index.html` per `<script>` eingebunden
+(Liste `SPIELDATEIEN` in `js/spiele-laden.js`). Keine Module, kein Build: die Seite läuft per
+Doppelklick (file://) und über GitHub Pages.
+
+```js
+SPIELSTUNDE.spiel({
+  id: "leichte5",                 // = Dateiname, nur a–z, 0–9
+  titel: "Die leichten 5",
+  rubrik: "wissen",               // wissen | bilder | musik | kreativ | bewegung | party
+  herkunft: "folien",             // "folien" = aus Tims Präsentationen, "neu" = neu entwickelt
+  dauer: 10,                      // Minuten, grob
+  material: "Zettel und Stift je Team",   // "" wenn nichts
+  regeln: [                       // 2–4 kurze Zeilen, keine Textblöcke
+    "Alle Teams schreiben ihre Antwort auf einen Zettel.",
+    "30 Sekunden je Frage.",
+    "2 Punkte je richtige Antwort."
+  ],
+  mechanik: "zettel",             // siehe unten
+  punkte: 2,                      // je nach Mechanik
+  saetze: {                       // drei Altersstufen, je bis zu 3 Sätze (A, B, C)
+    "5-6":   [ [/* Satz A */], [/* Satz B */], [/* Satz C */] ],
+    "7-10":  [ [], [], [] ],
+    "11-13": [ [], [], [] ]
+  }
+});
+```
+
+Spiele ohne Inhalt (Partyspiele) lassen `saetze` weg.
+Ein Satz darf in mehreren Altersstufen vorkommen (Variable vorher definieren und wiederverwenden).
+
+## Mechaniken und ihre Einträge
+
+| mechanik | Ablauf am Beamer | Eintrag im Satz | weitere Felder |
+|---|---|---|---|
+| `zettel` | Frage zeigen → Timer → Auflösung → Lehrkraft tippt die Teams an, die richtig lagen | `{f:"Frage", a:"Antwort", info:"kurze Erklärung (optional)", bild:"medien/… (optional)"}` | `punkte`, `zeit` (Sekunden, Standard 30) |
+| `buzzer` | Hinweis zeigen (Text, Emoji, Bild, vorgelesen) → wer zuerst aufsteht, antwortet → richtig: Punkte, falsch: Team für diesen Eintrag gesperrt | `{f:"Hinweistext", emoji:"🦁👑", bild:"medien/…", sprich:"Text, den der Browser vorliest", a:"Lösung", info:""}` (alle außer `a` optional) | `punkte` oder `punkteWahl:[{t:"Titel",p:2},{t:"Interpret",p:2},{t:"Beides",p:5}]`, `antwortzeit` (Sek.) |
+| `begriffe` | Ein Team ist dran, Timer läuft, Begriffskarten nacheinander, „geschafft“ / „weiter“ | `"Begriff"` (String) | `zeit` (Sek.), `jeBegriffe` (so viele Begriffe = 1 Punkt), `modi:["Erklären","Zeichnen","Pantomime"]` |
+| `stirn` | Wer bin ich: eine Person je Team rät, Name groß für die Klasse, Timer | `{n:"Name", info:"wer das ist, 3–6 Wörter"}` | `zeit`, `punkte` |
+| `wahl` | Drei Aussagen, Teams stimmen ab (A/B/C), Auflösung | `{thema:"", aussagen:["…","…","…"], luege:1 /* Index 0–2 */, info:"Auflösung kurz"}` | `punkte` je richtiges Team |
+| `auftrag` | Hol mir etwas: Auftrag groß, erstes Team mit Beweis bekommt Punkte | `{t:"einen linken Schuh", p:2}` (`p` optional, Standard `punkte`) | `punkte` |
+| `platzierung` | Disziplinen nacheinander, Lehrkraft klickt die Teams in Zielreihenfolge | `{t:"Sprint", info:"kurze Regel"}` | `punkteReihe:[5,3,1]` |
+| `duell` | Zwei Teams schicken je eine Person, best of 3, Sieger bekommt Punkte | `{t:"Video / Runde", url:"https://…"}` | `punkte` |
+| `frei` | Nur Regeln + Punkteleiste, optional Link | – | `link:{t:"Geoguessr öffnen", url:"…"}` |
+
+## Altersstufen
+- `5-6`: Unterstufe – kindgerecht, keine Anspielungen, Figuren aus Kinderbüchern/-serien, einfache Wörter.
+- `7-10`: Mittelstufe – Social Media, Serien, Games, Schulwissen bis Klasse 8.
+- `11-13`: Oberstufe – mehr Allgemeinbildung, Politik, Popkultur der 2000er–2020er.
+
+## Inhaltliche Regeln
+- Sätze A, B, C einer Stufe **ohne Wiederholung** (Turnier mehrfach im Jahr mit derselben Klasse).
+- Antworten eindeutig und kurz; strittige Fragen weglassen. Fakten nur, wenn sicher (Stand 2026).
+- Keine echten Schülernamen, keine Lehrkräfte außer „Herr Eichhorn“ (Tim).
+- Keine Liedtexte (Urheberrecht): Songs nur über Titel/Interpret, Inhalt höchstens frei nacherzählt.
+- Sichtbare Texte mit Umlauten und deutschen Anführungszeichen „…“. Code-Kommentare ohne Umlaute.

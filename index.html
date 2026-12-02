@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spielstunde – Turnier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css?v=2">
+<link rel="stylesheet" href="css/themes.css?v=2">
+</head>
+<body data-theme="studio">
+
+<!-- ================= STARTSEITE ================= -->
+<section id="startseite" class="seite">
+  <header class="kopf">
+    <div class="kopf-innen">
+      <p class="kicker">Spielstunde · Teamturnier</p>
+      <h1 class="titel">Wer holt den Pokal?</h1>
+      <p class="lead">Altersstufe wählen, Spiele mit der Klasse zusammenklicken, Teams auslosen – los geht’s.</p>
+      <div class="kopf-werkzeuge">
+        <label class="theme-wahl">Design
+          <select id="themeWahl">
+            <option value="studio">Studio</option>
+            <option value="arcade">Arcade</option>
+            <option value="kreide">Kreidetafel</option>
+            <option value="stadion">Stadion</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="start-main">
+    <div id="fortsetzenHinweis" class="hinweis-box" hidden>
+      <span>Es läuft noch ein Turnier.</span>
+      <button class="btn btn-primaer" id="fortsetzenBtn">Weiterspielen</button>
+      <button class="btn btn-leise" id="verwerfenBtn">Verwerfen</button>
+    </div>
+
+    <ol class="schritte">
+      <!-- 1 Altersstufe -->
+      <li class="schritt">
+        <div class="schritt-kopf"><span class="schritt-nr">1</span><h2>Altersstufe</h2></div>
+        <div class="stufen" id="stufenWahl"></div>
+      </li>
+
+      <!-- 2 Fragensatz -->
+      <li class="schritt">
+        <div class="schritt-kopf"><span class="schritt-nr">2</span><h2>Fragensatz</h2></div>
+        <div class="seg" id="satzWahl"></div>
+        <p class="notiz">Spielt ihr das Turnier mit derselben Klasse noch einmal, nehmt den nächsten Satz – dann gibt es neue Fragen.</p>
+      </li>
+
+      <!-- 3 Spiele -->
+      <li class="schritt">
+        <div class="schritt-kopf"><span class="schritt-nr">3</span><h2>Spiele auswählen</h2></div>
+        <div class="filter-reihe">
+          <div class="chips" id="rubrikFilter"></div>
+          <div class="filter-knoepfe">
+            <button class="btn btn-leise" id="zufallBtn">🎲 Zufällig 6</button>
+            <button class="btn btn-leise" id="leerenBtn">Auswahl leeren</button>
+          </div>
+        </div>
+        <div class="spiel-raster" id="spielRaster"></div>
+        <div class="auswahl-leiste" id="auswahlLeiste"></div>
+      </li>
+
+      <!-- 4 Teams -->
+      <li class="schritt">
+        <div class="schritt-kopf"><span class="schritt-nr">4</span><h2>Teams</h2></div>
+        <div class="team-zeile">
+          <label class="feld">Anzahl Teams
+            <span class="zahl-stepper">
+              <button class="btn btn-icon" id="teamMinus" aria-label="weniger">−</button>
+              <output id="teamAnzahl">4</output>
+              <button class="btn btn-icon" id="teamPlus" aria-label="mehr">+</button>
+            </span>
+          </label>
+          <div class="seg" id="quelleWahl">
+            <button class="seg-btn" data-quelle="nummern">Nummern auslosen</button>
+            <button class="seg-btn" data-quelle="klasse">Klassenordner</button>
+            <button class="seg-btn" data-quelle="ohne">Ohne Auslosung</button>
+          </div>
+        </div>
+
+        <div id="quelleNummern" class="quelle-box">
+          <label class="feld">Anzahl Schüler:innen
+            <input type="number" id="anzahlSuS" min="2" max="40" value="24">
+          </label>
+          <p class="notiz">Jede Person bekommt eine Nummer. Optional Geschlecht antippen (– / m / w), dann ist niemand allein in einem Team.</p>
+          <div class="nummern-raster" id="nummernRaster"></div>
+        </div>
+
+        <div id="quelleKlasse" class="quelle-box" hidden>
+          <button class="btn btn-sekundaer" id="ordnerBtn">📁 Ordner „classes“ wählen</button>
+          <input type="file" id="ordnerInput" webkitdirectory hidden>
+          <p class="notiz" id="ordnerStatus">Der Ordner wird nur im Browser gelesen – nichts wird hochgeladen oder gespeichert.</p>
+          <div class="chips" id="klassenChips"></div>
+          <div id="anwesenheit" hidden>
+            <p class="notiz">Fehlende antippen:</p>
+            <div class="nummern-raster" id="personenRaster"></div>
+          </div>
+        </div>
+
+        <div class="auslosen-reihe">
+          <button class="btn btn-primaer" id="auslosenBtn">🎲 Teams auslosen</button>
+          <button class="btn btn-leise" id="namenBtn">Neue Teamnamen</button>
+          <span class="notiz" id="auslosenHinweis"></span>
+        </div>
+        <div class="team-karten" id="teamKarten"></div>
+      </li>
+    </ol>
+
+    <div class="start-fuss">
+      <div class="start-zusammenfassung" id="zusammenfassung"></div>
+      <button class="btn btn-gross btn-primaer" id="startBtn">Turnier starten ▶</button>
+    </div>
+  </main>
+</section>
+
+<!-- ================= TURNIER ================= -->
+<section id="turnier" class="seite" hidden>
+  <div class="punkteleiste" id="punkteleiste"></div>
+  <div class="turnier-rahmen" id="turnierRahmen">
+    <div class="ablauf-zu-leiste">
+      <button class="btn btn-leise" id="ablaufAufBtn" title="Programm einblenden">☰ Programm</button>
+      <button class="btn btn-leise" id="rueckBtn2" title="Letzte Punktvergabe zurücknehmen">↶</button>
+      <button class="btn btn-leise" id="zeichnenBtn2" title="Zeichenfläche öffnen">✏</button>
+    </div>
+    <aside class="ablauf">
+      <div class="ablauf-kopf">
+        <h3>Programm</h3>
+        <button class="btn btn-leise ablauf-zu-btn" id="ablaufZuBtn" title="Programm ausblenden – volle Fläche für das Spiel">‹ Einklappen</button>
+      </div>
+      <ol id="ablaufListe"></ol>
+      <div class="ablauf-fuss">
+        <button class="btn btn-leise" id="standBtn">📊 Punktestand</button>
+        <button class="btn btn-leise" id="rueckBtn" title="Letzte Punktvergabe zurücknehmen">↶ Rückgängig</button>
+        <button class="btn btn-leise" id="zeichnenBtn" title="Zeichenfläche für Stift oder Finger">✏ Zeichenfläche</button>
+        <button class="btn btn-leise" id="zurStartBtn">⚙ Einstellungen</button>
+        <button class="btn btn-sekundaer" id="endeBtn">🏆 Siegerehrung</button>
+      </div>
+    </aside>
+    <main class="buehne" id="buehne"></main>
+  </div>
+</section>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="overlay" id="standOverlay" hidden>
+  <div class="stand-dialog">
+    <h2 id="standTitel">Punktestand</h2>
+    <div class="stand-balken" id="standBalken"></div>
+    <button class="btn btn-primaer" id="standZu">Weiter</button>
+  </div>
+</div>
+
+<div class="overlay overlay-dunkel" id="siegerOverlay" hidden>
+  <div class="sieger-dialog">
+    <p class="kicker">Siegerehrung</p>
+    <div class="podest" id="podest"></div>
+    <div class="rest-liste" id="restListe"></div>
+    <div class="sieger-knoepfe">
+      <button class="btn btn-leise" id="siegerZu">Zurück zum Turnier</button>
+      <button class="btn btn-primaer" id="neuesTurnierBtn">Neues Turnier</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="bildOverlay" hidden><img id="bildGross" alt=""></div>
+
+<div class="overlay" id="frageOverlay" hidden>
+  <div class="dialog">
+    <h3 id="frageTitel"></h3>
+    <p id="frageText"></p>
+    <div class="dialog-knoepfe">
+      <button class="btn btn-leise" id="frageNein">Abbrechen</button>
+      <button class="btn btn-primaer" id="frageJa">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/kern.js?v=2"></script>
+<script src="js/teams.js?v=2"></script>
+
+<!-- Spiele: aus Tims Folien -->
+<script src="spiele/leichte5.js?v=2"></script>
+<script src="spiele/nawi5.js?v=2"></script>
+<script src="spiele/activity.js?v=2"></script>
+<script src="spiele/montagsmaler.js?v=2"></script>
+<script src="spiele/werbinich.js?v=2"></script>
+<script src="spiele/songs.js?v=2"></script>
+<script src="spiele/songski.js?v=2"></script>
+<script src="spiele/songsrueckwaerts.js?v=2"></script>
+<script src="spiele/facemorph.js?v=2"></script>
+<script src="spiele/film.js?v=2"></script>
+<script src="spiele/sprichwoerter.js?v=2"></script>
+<script src="spiele/franchise.js?v=2"></script>
+<script src="spiele/wahrheiten.js?v=2"></script>
+<script src="spiele/holmir.js?v=2"></script>
+<script src="spiele/evolution.js?v=2"></script>
+<script src="spiele/olympia.js?v=2"></script>
+<script src="spiele/aushalten.js?v=2"></script>
+<script src="spiele/geoguessr.js?v=2"></script>
+<script src="spiele/flipcup.js?v=2"></script>
+<script src="spiele/flipcup2.js?v=2"></script>
+<script src="spiele/pong.js?v=2"></script>
+<script src="spiele/ragecage.js?v=2"></script>
+<!-- Spiele: neu (Liste weiterer Ideen in docs/IDEEN.md) -->
+
+<script src="js/zeichnen.js?v=2"></script>
+<script src="js/mechaniken.js?v=2"></script>
+<script src="js/turnier.js?v=2"></script>
+<script src="js/start.js?v=2"></script>
+</body>
+</html>
