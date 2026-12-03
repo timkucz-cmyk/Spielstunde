@@ -7,7 +7,7 @@ Turnier-Web-App für Off-Topic-Spielstunden (Tim Eichhorn, LMG Uetersen). Nutzer
   Muss per Doppelklick (file://) und auf GitHub Pages laufen.
 - Ein Spiel = eine Datei `spiele/<id>.js` + eine `<script>`-Zeile in `index.html`. Format: `docs/SPIELFORMAT.md`.
 - Sichtbare Texte deutsch mit Umlauten und „…“, Code-Kommentare ohne Umlaute.
-- Farben nur über CSS-Variablen; die vier Designs stehen in `css/themes.css` (`body[data-theme]`).
+- Farben nur über CSS-Variablen. Einziges Design: **Stadion** in `css/themes.css` (`body[data-theme="stadion"]`, fest in `index.html`); keine Designauswahl (Tim, 2026-12-03).
 - Regeln je Spiel: 2–4 kurze Zeilen, keine Textblöcke (Tim erklärt mündlich).
 - Nach Änderungen `?v=` in `index.html` hochzählen.
 
@@ -27,4 +27,5 @@ Turnier-Web-App für Off-Topic-Spielstunden (Tim Eichhorn, LMG Uetersen). Nutzer
 | `js/start.js` | Startseite: Stufe, Satz, Spielauswahl, Teams |
 
 ## Veröffentlichen
-Commit lokal; Push/GitHub-Repo nur nach Tims Freigabe.
+GitHub-Repo `timkucz-cmyk/Spielstunde`, GitHub Pages aus `main`. Franchise-Bilder dürfen online (Tim, 2026-12-03).
+Commit lokal; Push nur nach Tims Freigabe.

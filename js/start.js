@@ -12,7 +12,7 @@
   var z = S.laden() || {};
   var neu = {
     stufe: "7-10", satz: 0, auswahl: [], teamAnzahl: 4, quelle: "nummern", anzahlSuS: 24, nummernG: {},
-    teams: [], phase: "start", filter: "alle", theme: "studio"
+    teams: [], phase: "start", filter: "alle", theme: "stadion"
   };
   Object.keys(neu).forEach(function (k) { if (z[k] === undefined) z[k] = neu[k]; });
   S.zustand = z;
@@ -21,16 +21,10 @@
 
   function sichern() { S.speichern(S.zustand); }
 
-  /* ---------- Design ---------- */
-  function setzeTheme(t) {
-    document.body.setAttribute("data-theme", t);
-    el("themeWahl").value = t;
-    z.theme = t;
-    (z.teams || []).forEach(function (tm, i) { tm.farbe = S.teamFarbe(i, t); });
-    sichern();
-    if (typeof renderTeams === "function" && z.teams && z.teams.length) { try { renderTeams(); } catch (e) { /* Startseite noch nicht bereit */ } }
-  }
-  el("themeWahl").addEventListener("change", function () { setzeTheme(this.value); });
+  /* ---------- Design: fest "stadion" (keine Auswahl mehr) ---------- */
+  var THEME = "stadion";
+  z.theme = THEME;
+  (z.teams || []).forEach(function (tm, i) { tm.farbe = S.teamFarbe(i, THEME); });
 
   /* ---------- 1 Stufe ---------- */
   function renderStufen() {
@@ -346,7 +340,6 @@
   };
 
   el("anzahlSuS").value = z.anzahlSuS;
-  setzeTheme(z.theme || "studio");
   renderAlles();
   if (z.phase === "turnier" && z.lauf && location.hash === "#turnier") S.turnier.zeigen();
 })();

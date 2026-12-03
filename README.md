@@ -5,7 +5,7 @@ Altersstufe und Fragensatz wählen, Teams auslosen, dann das Turnier mit laufend
 
 ## Starten
 - **Lokal:** `index.html` doppelklicken. Läuft ohne Internet (nur Schriften, Spotify- und Videolinks brauchen Netz).
-- **Online:** über GitHub Pages (sobald das Repo veröffentlicht ist).
+- **Online:** https://timkucz-cmyk.github.io/Spielstunde/ (FaceMorph funktioniert nur lokal, siehe Medien).
 
 ## Ablauf
 1. **Altersstufe:** Klasse 5–6, 7–10 oder 11–13 – die Fragen passen sich an.
@@ -26,11 +26,9 @@ Altersstufe und Fragensatz wählen, Teams auslosen, dann das Turnier mit laufend
 Der Stand wird im Browser gespeichert – nach einem Neuladen geht es weiter. Schülernamen werden
 nicht dauerhaft gespeichert (nur für die laufende Browsersitzung).
 
-## Designs
-Vier Designs (Studio, Arcade, Kreidetafel, Stadion), umschaltbar oben rechts auf der Startseite.
-Favorit: **Stadion** nach dem Feinschliff (TV-Grafik mit Punkte-Bauchbinde unten, Nachtblau, weißer Akzent,
+## Design
+Ein festes Design: **Stadion** (TV-Grafik mit Punkte-Bauchbinde unten, Nachtblau, weißer Akzent,
 Neon-Teamfarben, Platz und Trend-Pfeile, Live-Zeile mit Uhr).
-Entwürfe: Claude-Design-Leinwand „Spielstunde – 4 Designvorschläge“.
 
 ## Medien
 - `medien/` – KI-Bilder (Sprichwörter, Franchise), im Repo.

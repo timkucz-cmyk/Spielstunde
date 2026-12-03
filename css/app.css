@@ -59,9 +59,6 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 .titel { font-size: clamp(40px, 7vw, 76px); line-height: 1; margin: 0 0 14px; }
 .lead { margin: 0; color: var(--kopf-fg-2); font-size: 20px; max-width: 60ch; }
 .kopf-werkzeuge { position: absolute; top: 18px; right: 28px; }
-.theme-wahl { font-size: 13px; color: var(--kopf-fg-2); display: flex; gap: 8px; align-items: center; }
-.theme-wahl select { background: rgba(255,255,255,.12); color: var(--kopf-fg); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 4px 8px; }
-.theme-wahl option { color: #111; }
 
 .start-main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 140px; }
 .hinweis-box { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--bg-2); border: 2px solid var(--akzent); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 24px; font-weight: 700; }
