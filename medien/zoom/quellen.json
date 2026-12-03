@@ -1,0 +1,146 @@
+{
+ "Strawberry": {
+  "name": "Strawberry",
+  "datei": "strawberry.jpg",
+  "commons": "Strawberries.JPG",
+  "urheber": "unbekannt",
+  "lizenz": "CC BY-SA 2.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Strawberries.JPG"
+ },
+ "Pineapple": {
+  "name": "Pineapple",
+  "datei": "pineapple.jpg",
+  "commons": "AnanasComosusOnPlant.jpg",
+  "urheber": "Markus Leupold-Löwenthal",
+  "lizenz": "CC BY-SA 3.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:AnanasComosusOnPlant.jpg"
+ },
+ "Tennis ball": {
+  "name": "Tennis ball",
+  "datei": "tennis-ball.jpg",
+  "commons": "Tennisball.jpg",
+  "urheber": "Christian \"VisualBeo\" Horvat",
+  "lizenz": "CC BY-SA 3.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Tennisball.jpg"
+ },
+ "Domesticated hedgehog": {
+  "name": "Domesticated hedgehog",
+  "datei": "domesticated-hedgehog.jpg",
+  "commons": "Domesticated Baby Hedgehog.jpg",
+  "urheber": "pixabay.com",
+  "lizenz": "CC0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Domesticated_Baby_Hedgehog.jpg"
+ },
+ "Broccoli": {
+  "name": "Broccoli",
+  "datei": "broccoli.jpg",
+  "commons": "Broccoli plant.jpg",
+  "urheber": "Rasbak",
+  "lizenz": "CC BY-SA 3.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Broccoli_plant.jpg"
+ },
+ "Indian peafowl": {
+  "name": "Indian peafowl",
+  "datei": "indian-peafowl.jpg",
+  "commons": "Indian Peacock in Tholpetty Wildlife Sanctuary 01.JPG",
+  "urheber": "Praveenp",
+  "lizenz": "CC BY-SA 4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG"
+ },
+ "Kiwifruit": {
+  "name": "Kiwifruit",
+  "datei": "kiwifruit.jpg",
+  "commons": "Kiwi (Actinidia chinensis) 1 Luc Viatour.jpg",
+  "urheber": "Luc Viatour",
+  "lizenz": "CC BY-SA 2.5",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg"
+ },
+ "Golf ball": {
+  "name": "Golf ball",
+  "datei": "golf-ball.jpg",
+  "commons": "Golfball.jpg",
+  "urheber": "Lotus Head from Johannesburg, Gauteng, South Africa",
+  "lizenz": "CC BY-SA 3.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Golfball.jpg"
+ },
+ "Giraffe": {
+  "name": "Giraffe",
+  "datei": "giraffe.jpg",
+  "commons": "Giraffen.jpg",
+  "urheber": "John Walker",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Giraffen.jpg"
+ },
+ "Common sunflower": {
+  "name": "Common sunflower",
+  "datei": "common-sunflower.jpg",
+  "commons": "Helianthus annuus exposed 2004-05-22.jpg",
+  "urheber": "Jon Sullivan",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_exposed_2004-05-22.jpg"
+ },
+ "Eiffel Tower": {
+  "name": "Eiffel Tower",
+  "datei": "eiffel-tower.jpg",
+  "commons": "Tour Eiffel Wikimedia Commons.jpg",
+  "urheber": "Benh LIEU SONG",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+ },
+ "Ball (association football)": {
+  "name": "Ball (association football)",
+  "datei": "ball-association-football.jpg",
+  "commons": "Fußball auf Rasen (40259829870).jpg",
+  "urheber": "Tim Reckmann from Hamm, Deutschland",
+  "lizenz": "CC BY 2.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Fu%C3%9Fball_auf_Rasen_(40259829870).jpg"
+ },
+ "Leopard": {
+  "name": "Leopard",
+  "datei": "leopard.jpg",
+  "commons": "Male leopard - Mara.jpg",
+  "urheber": "Sumeet Moghe",
+  "lizenz": "CC BY-SA 4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg"
+ },
+ "Helix pomatia": {
+  "name": "Helix pomatia",
+  "datei": "helix-pomatia.jpg",
+  "commons": "Helix pomatia 89a.jpg",
+  "urheber": "Waugsberg",
+  "lizenz": "CC BY-SA 3.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_89a.jpg"
+ },
+ "Watermelon": {
+  "name": "Watermelon",
+  "datei": "watermelon.jpg",
+  "commons": "Watermelon-garden.jpg",
+  "urheber": "Kumon",
+  "lizenz": "CC BY 2.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Watermelon-garden.jpg"
+ },
+ "Honeycomb": {
+  "name": "Honeycomb",
+  "datei": "honeycomb.jpg",
+  "commons": "Honey comb.jpg",
+  "urheber": "Merdal at Turkish Wikipedia",
+  "lizenz": "CC BY-SA 3.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Honey_comb.jpg"
+ },
+ "Grévy's zebra": {
+  "name": "Grévy's zebra",
+  "datei": "grevy-s-zebra.jpg",
+  "commons": "Grevy's Zebra Stallion.jpg",
+  "urheber": "Rainbirder",
+  "lizenz": "CC BY-SA 2.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Grevy%27s_Zebra_Stallion.jpg"
+ },
+ "Pretzel": {
+  "name": "Pretzel",
+  "datei": "pretzel.jpg",
+  "commons": "Brezel l Bäckerei-Raisch.jpg",
+  "urheber": "LenaRaisch",
+  "lizenz": "CC BY-SA 4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Brezel_l_B%C3%A4ckerei-Raisch.jpg"
+ }
+}

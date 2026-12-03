@@ -1,7 +1,7 @@
 # Spielformat – so wird ein Spiel angelegt
 
 Jedes Spiel ist **eine Datei** `spiele/<id>.js` und wird in `index.html` per `<script>` eingebunden
-(Liste `SPIELDATEIEN` in `js/spiele-laden.js`). Keine Module, kein Build: die Seite läuft per
+(danach `?v=` hochzählen). Keine Module, kein Build: die Seite läuft per
 Doppelklick (file://) und über GitHub Pages.
 
 ```js
@@ -43,6 +43,11 @@ Ein Satz darf in mehreren Altersstufen vorkommen (Variable vorher definieren und
 | `platzierung` | Disziplinen nacheinander, Lehrkraft klickt die Teams in Zielreihenfolge | `{t:"Sprint", info:"kurze Regel"}` | `punkteReihe:[5,3,1]` |
 | `duell` | Zwei Teams schicken je eine Person, best of 3, Sieger bekommt Punkte | `{t:"Video / Runde", url:"https://…"}` | `punkte` |
 | `frei` | Nur Regeln + Punkteleiste, optional Link | – | `link:{t:"Geoguessr öffnen", url:"…"}` |
+| `schaetzen` | Reihum wählt ein Team eine Rubrik → Frage → Tipps je Team eintragen (oder von Hand) → nächster Tipp punktet | `{r:"physik", f:"Frage", a:368, e:"m", info:""}` (`a` als Zahl) | `rubriken:{physik:{t:"Physik & Technik", i:"⚡"}, …}`, `punkte` (am nächsten), `punkteExakt` (genau), `zeit` |
+| `vergleich` | Höher oder tiefer: zwei Karten, alle Teams stimmen A/B ab, Auflösung zeigt beide Werte | `{f:"Was ist höher?", o:[["Eiffelturm","330 m"],["Kölner Dom","157 m"]], r:0, info:""}` | `punkte` |
+| `zoom` | Bild startet stark vergrößert, „Rauszoomen“ in Stufen; je früher erkannt, desto mehr Punkte; falsch = gesperrt | `{bild:"medien/…", a:"Lösung", x:40, y:55, info:"Bildnachweis"}` (`x`,`y` = Zoompunkt in %) | `zoomStufen:[14,8,4,2,1]`, `zoomPunkte:[5,4,3,2,1]` |
+
+Tabu: `begriffe` mit Einträgen `{b:"Begriff", tabu:["…","…","…","…"]}` – die verbotenen Wörter erscheinen rot unter dem Begriff.
 
 ## Altersstufen
 - `5-6`: Unterstufe – kindgerecht, keine Anspielungen, Figuren aus Kinderbüchern/-serien, einfache Wörter.

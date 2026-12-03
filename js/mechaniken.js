@@ -292,13 +292,15 @@
       if (flaeche) flaeche.leeren();
       karte.appendChild(h("div", { class: "begriff-modus", text: modi[gz.modus % modi.length] }));
       karte.appendChild(h("div", { class: "begriff-text", text: begriff() }));
+      var roh = E[gz.ordnung[gz.pos % E.length]];
+      if (roh && roh.tabu) karte.appendChild(h("div", { class: "tabu-liste" }, roh.tabu.map(function (w) { return h("span", { text: w }); })));
       if (gz.anzeige === "spicken") karte.appendChild(h("div", { class: "spick-hinweis", text: "gedrückt halten zum Ansehen" }));
       zaehler.textContent = runde ? "Geschafft: " + runde.n : "";
       aktionen.innerHTML = "";
       aktionen.appendChild(h("button", { class: "btn btn-ok btn-gross", text: "✓ Geschafft", onclick: function () {
         if (!runde) return; runde.n++; gz.pos++; S.ton(880, 0.1, "triangle"); ctx.sichern(); zeigeBegriff();
       } }));
-      aktionen.appendChild(h("button", { class: "btn btn-leise btn-gross", text: "⤼ Weiter", onclick: function () {
+      aktionen.appendChild(h("button", { class: "btn btn-leise btn-gross", text: roh && roh.tabu ? "✗ Tabu / weiter" : "⤼ Weiter", onclick: function () {
         if (!runde) return; gz.pos++; ctx.sichern(); zeigeBegriff();
       } }));
       aktionen.appendChild(h("button", { class: "btn btn-leise", text: "Runde beenden", onclick: function () { stopuhr.stop(); rundeEnde(); } }));
@@ -514,6 +516,191 @@
     var k = [h("p", { text: "Punkte über die Punkteleiste oben vergeben (+1 / +5 / −1)." })];
     if (def.link) k.push(h("a", { class: "btn btn-sekundaer", href: def.link.url, target: "_blank", rel: "noopener", text: "🔗 " + def.link.t }));
     ctx.box.appendChild(h("div", { class: "leer-hinweis" }, k));
+  };
+
+  /* ---------- schaetzen: Rubrik reihum waehlen, naechster Tipp punktet ---------- */
+  function zahlLesen(s) {
+    s = String(s == null ? "" : s).replace(/\s/g, "");
+    if (!s) return null;
+    if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    var z = Number(s);
+    return isFinite(z) ? z : null;
+  }
+  function zahlText(z) { return Number(z).toLocaleString("de-DE", { maximumFractionDigits: 3 }); }
+
+  M.schaetzen = function (ctx) {
+    var gz = ctx.gz, E = ctx.eintraege, def = ctx.def, R = def.rubriken || {};
+    var p = def.punkte || 3, px = def.punkteExakt || p;
+    if (!E.length) return leer(ctx);
+    gz.waehler = gz.waehler || 0; gz.erledigt = gz.erledigt || []; gz.sieger = gz.sieger || {}; gz.tipps = gz.tipps || {};
+    if (gz.aktiv == null) gz.aktiv = null;
+    var rubriken = Object.keys(R).filter(function (k) { return E.some(function (e) { return e.r === k; }); });
+    E.forEach(function (e) { if (rubriken.indexOf(e.r) < 0) rubriken.push(e.r); });
+    function rubrikText(k) { var r = R[k] || { t: k, i: "❓" }; return r.i + " " + r.t; }
+    function offen(k) { return E.map(function (e, i) { return i; }).filter(function (i) { return E[i].r === k && gz.erledigt.indexOf(i) < 0; }); }
+
+    if (gz.aktiv === null) {
+      var w = ctx.teams[gz.waehler % ctx.teams.length];
+      ctx.box.appendChild(h("p", { class: "wahl-thema" }, [h("span", { class: "team-marke", style: { "--team": w.farbe }, text: w.name }), " wählt die Rubrik"]));
+      var rest = 0;
+      ctx.box.appendChild(h("div", { class: "rubrik-kacheln" }, rubriken.map(function (k) {
+        var o = offen(k); rest += o.length;
+        return h("button", { class: "rubrik-kachel", disabled: !o.length, onclick: function () {
+          gz.aktiv = o[0]; gz.von = gz.waehler % ctx.teams.length; gz.aufgedeckt = false; ctx.sichern(); ctx.neuZeichnen();
+        } }, [h("span", { class: "rubrik-icon", text: (R[k] || {}).i || "❓" }), h("span", { class: "rubrik-titel", text: (R[k] || {}).t || k }),
+          h("span", { class: "rubrik-rest", text: o.length ? "noch " + o.length : "leer" })]);
+      })));
+      if (!rest) ctx.box.appendChild(h("p", { class: "notiz mitte", text: "Alle Fragen gespielt – oben „Spiel beenden“." }));
+      var verlauf = gz.erledigt.slice(-8).map(function (i) {
+        var s = (gz.sieger[i] || []).map(function (v) { return teamName(ctx, v.team) + " +" + v.p; }).join(", ");
+        return h("span", { class: "ergebnis", text: (R[E[i].r] || {}).i + " " + zahlText(E[i].a) + (E[i].e ? " " + E[i].e : "") + (s ? " → " + s : "") });
+      });
+      if (verlauf.length) ctx.box.appendChild(h("div", { class: "ergebnis-liste" }, verlauf));
+      return;
+    }
+
+    var i = gz.aktiv, e = E[i], sieger = gz.sieger[i] = gz.sieger[i] || [], tipps = gz.tipps[i] = gz.tipps[i] || {};
+    ctx.box.appendChild(h("p", { class: "notiz mitte", text: rubrikText(e.r) + " · gewählt von " + teamName(ctx, gz.von || 0) }));
+    ctx.box.appendChild(h("div", { class: "eintrag-karte" }, [medium(e, def)]));
+    var unten = h("div", { class: "eintrag-unten" });
+    unten.appendChild(h("div", { class: "knopf-reihe mitte" }, [
+      uhr(def.zeit || 30),
+      !gz.aufgedeckt ? h("button", { class: "btn btn-primaer", text: "Auflösen", onclick: function () {
+        gz.aufgedeckt = true;
+        if (!sieger.length) {
+          var best = Infinity, ab = {};
+          Object.keys(tipps).forEach(function (ti) {
+            var z = zahlLesen(tipps[ti]); if (z === null || !ctx.teams[ti]) return;
+            ab[ti] = Math.abs(z - e.a); if (ab[ti] < best) best = ab[ti];
+          });
+          Object.keys(ab).forEach(function (ti) {
+            if (ab[ti] === best) { var pp = best === 0 ? px : p; sieger.push({ team: +ti, p: pp }); ctx.punkte(+ti, pp, def.titel); }
+          });
+        }
+        ctx.sichern(); ctx.neuZeichnen();
+      } }) : null
+    ]));
+    if (gz.aufgedeckt) unten.appendChild(h("div", { class: "loesung" }, [h("b", { text: zahlText(e.a) + (e.e ? " " + e.e : "") }), e.info ? h("span", { text: e.info }) : null]));
+
+    var tab = h("div", { class: "buzzer-teams" });
+    ctx.teams.forEach(function (t, ti) {
+      var hat = sieger.filter(function (v) { return v.team === ti; })[0];
+      var z = zahlLesen(tipps[ti]);
+      var zeile = h("div", { class: "buzzer-zeile" + (hat ? " punktet" : ""), style: { "--team": t.farbe } }, [
+        h("span", { class: "buzzer-name", text: t.name + (hat ? "  ✓ +" + hat.p : "") })]);
+      var rechts = h("span", { class: "buzzer-knoepfe" });
+      if (!gz.aufgedeckt) {
+        rechts.appendChild(h("input", { class: "tipp-feld", type: "text", inputmode: "decimal", placeholder: "Tipp", value: tipps[ti] || "",
+          oninput: function () { tipps[ti] = this.value; ctx.sichern(); } }));
+      } else {
+        if (z !== null) rechts.appendChild(h("span", { class: "tipp-wert", text: zahlText(z) + "  (" + (z === e.a ? "genau!" : "±" + zahlText(Math.abs(z - e.a))) + ")" }));
+        rechts.appendChild(h("button", { class: "btn " + (hat ? "btn-leise" : "btn-ok"), text: hat ? "zurück" : "+" + p, onclick: function () {
+          if (hat) { sieger.splice(sieger.indexOf(hat), 1); ctx.punkte(ti, -hat.p, "zurück"); }
+          else { sieger.push({ team: ti, p: p }); ctx.punkte(ti, p, def.titel); }
+          ctx.sichern(); ctx.neuZeichnen();
+        } }));
+      }
+      zeile.appendChild(rechts); tab.appendChild(zeile);
+    });
+    unten.appendChild(tab);
+    if (!gz.aufgedeckt) unten.appendChild(h("p", { class: "notiz mitte", text: "Tipps eintragen (oder leer lassen und nach dem Auflösen von Hand vergeben)." }));
+    ctx.box.appendChild(unten);
+    ctx.box.appendChild(h("div", { class: "knopf-reihe nav" }, [
+      h("button", { class: "btn btn-leise", text: "◀ Andere Rubrik", disabled: gz.aufgedeckt, onclick: function () { gz.aktiv = null; ctx.sichern(); ctx.neuZeichnen(); } }),
+      h("button", { class: "btn btn-primaer", text: "Nächstes Team wählt ▶", disabled: !gz.aufgedeckt, onclick: function () {
+        gz.erledigt.push(i); gz.aktiv = null; gz.aufgedeckt = false; gz.waehler = (gz.von || 0) + 1; ctx.sichern(); ctx.neuZeichnen();
+      } })
+    ]));
+  };
+
+  /* ---------- vergleich: Hoeher oder tiefer ---------- */
+  M.vergleich = function (ctx) {
+    var gz = ctx.gz, E = ctx.eintraege, p = ctx.def.punkte || 2;
+    if (!E.length) return leer(ctx);
+    gz.i = gz.i || 0; gz.stimmen = gz.stimmen || {}; gz.fertig = gz.fertig || {};
+    var e = E[gz.i], st = gz.stimmen[gz.i] = gz.stimmen[gz.i] || {}, auf = !!gz.fertig[gz.i];
+    var B = ["A", "B"];
+    ctx.box.appendChild(fortschritt(gz.i, E.length, "Frage"));
+    ctx.box.appendChild(h("p", { class: "wahl-thema", text: e.f }));
+    ctx.box.appendChild(h("div", { class: "vergleich-karten" }, e.o.map(function (o, k) {
+      var r = auf && k === e.r;
+      return h("div", { class: "vergleich-karte" + (auf ? (r ? " richtig" : " daneben") : "") }, [
+        h("span", { class: "wahl-buchstabe", text: B[k] }),
+        h("span", { class: "vergleich-name", text: o[0] }),
+        auf ? h("span", { class: "vergleich-wert", text: o[1] }) : null
+      ]);
+    })));
+    if (auf && e.info) ctx.box.appendChild(h("div", { class: "loesung" }, [h("span", { text: e.info })]));
+    var tab = h("div", { class: "buzzer-teams" });
+    ctx.teams.forEach(function (t, ti) {
+      var z = h("div", { class: "buzzer-zeile" + (auf && st[ti] === e.r ? " punktet" : ""), style: { "--team": t.farbe } }, [h("span", { class: "buzzer-name", text: t.name })]);
+      var kn = h("span", { class: "buzzer-knoepfe" });
+      B.forEach(function (b, k) {
+        kn.appendChild(h("button", { class: "chip" + (st[ti] === k ? " aktiv" : ""), text: b, disabled: auf, onclick: function () {
+          st[ti] = k; ctx.sichern(); ctx.neuZeichnen();
+        } }));
+      });
+      z.appendChild(kn); tab.appendChild(z);
+    });
+    ctx.box.appendChild(tab);
+    if (!auf) ctx.box.appendChild(h("div", { class: "knopf-reihe mitte" }, [h("button", { class: "btn btn-primaer", text: "Auflösen", onclick: function () {
+      gz.fertig[gz.i] = true;
+      Object.keys(st).forEach(function (ti) { if (st[ti] === e.r) ctx.punkte(+ti, p, "richtig"); });
+      ctx.sichern(); ctx.neuZeichnen();
+    } })]));
+    ctx.box.appendChild(nav(ctx, E.length));
+  };
+
+  /* ---------- zoom: Bild zoomt schrittweise heraus, frueh erkannt = mehr Punkte ---------- */
+  M.zoom = function (ctx) {
+    var gz = ctx.gz, E = ctx.eintraege, def = ctx.def;
+    if (!E.length) return leer(ctx);
+    var faktor = def.zoomStufen || [14, 8, 4, 2, 1], wert = def.zoomPunkte || [5, 4, 3, 2, 1];
+    gz.i = gz.i || 0; gz.stufe = gz.stufe || {}; gz.gesperrt = gz.gesperrt || {}; gz.vergeben = gz.vergeben || {};
+    var e = E[gz.i], s = gz.stufe[gz.i] || 0;
+    var gesperrt = gz.gesperrt[gz.i] = gz.gesperrt[gz.i] || [];
+    var vergeben = gz.vergeben[gz.i] = gz.vergeben[gz.i] || [];
+    var jetzt = wert[s];
+    ctx.box.appendChild(fortschritt(gz.i, E.length, def.wort || "Bild"));
+    var img = bildElement(e.bild, def);
+    img.classList.add("zoom-bild");
+    img.style.transformOrigin = (e.x == null ? 50 : e.x) + "% " + (e.y == null ? 50 : e.y) + "%";
+    img.style.transform = "scale(" + faktor[s] + ")";
+    ctx.box.appendChild(h("div", { class: "eintrag-karte zoom-karte" }, [h("div", { class: "zoom-fenster" }, [img])]));
+
+    function setze(n) { gz.stufe[gz.i] = n; ctx.sichern(); ctx.neuZeichnen(); }
+    var unten = h("div", { class: "eintrag-unten" });
+    unten.appendChild(h("div", { class: "knopf-reihe mitte" }, [
+      h("span", { class: "zoom-stand", text: "Stufe " + (s + 1) + " / " + faktor.length + " · jetzt +" + jetzt }),
+      s < faktor.length - 1 ? h("button", { class: "btn btn-sekundaer", text: "🔍 Rauszoomen", onclick: function () { setze(s + 1); } }) : null,
+      !gz.aufgedeckt ? h("button", { class: "btn btn-primaer", text: "Auflösen", onclick: function () {
+        gz.aufgedeckt = true; gz.stufe[gz.i] = faktor.length - 1; ctx.sichern(); ctx.neuZeichnen();
+      } }) : null
+    ]));
+    if (gz.aufgedeckt) unten.appendChild(h("div", { class: "loesung" }, [h("b", { text: e.a }), e.info ? h("span", { text: e.info }) : null]));
+    var tab = h("div", { class: "buzzer-teams" });
+    ctx.teams.forEach(function (t, ti) {
+      var gesp = gesperrt.indexOf(ti) >= 0;
+      var hat = vergeben.filter(function (v) { return v.team === ti; })[0];
+      var zeile = h("div", { class: "buzzer-zeile" + (gesp ? " gesperrt" : "") + (hat ? " punktet" : ""), style: { "--team": t.farbe } }, [
+        h("span", { class: "buzzer-name", text: t.name + (hat ? "  ✓ +" + hat.p : "") + (gesp ? "  🔒" : "") })]);
+      var kn = h("span", { class: "buzzer-knoepfe" });
+      if (!gesp && !hat) kn.appendChild(h("button", { class: "btn btn-ok", text: "✓ +" + jetzt, onclick: function () {
+        vergeben.push({ team: ti, p: jetzt }); ctx.punkte(ti, jetzt, def.titel); ctx.sichern(); ctx.neuZeichnen();
+      } }));
+      if (hat) kn.appendChild(h("button", { class: "btn btn-leise", text: "zurück", onclick: function () {
+        vergeben.splice(vergeben.indexOf(hat), 1); ctx.punkte(ti, -hat.p, "zurück"); ctx.sichern(); ctx.neuZeichnen();
+      } }));
+      else kn.appendChild(h("button", { class: "btn btn-leise", text: gesp ? "entsperren" : "✗ falsch", onclick: function () {
+        if (gesp) gesperrt.splice(gesperrt.indexOf(ti), 1); else { gesperrt.push(ti); S.ton(180, 0.3, "sawtooth"); }
+        ctx.sichern(); ctx.neuZeichnen();
+      } }));
+      zeile.appendChild(kn); tab.appendChild(zeile);
+    });
+    unten.appendChild(tab);
+    ctx.box.appendChild(unten);
+    ctx.box.appendChild(nav(ctx, E.length, "Nächstes Bild"));
   };
 
   S.mechaniken = M;

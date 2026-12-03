@@ -32,6 +32,9 @@ Neon-Teamfarben, Platz und Trend-Pfeile, Live-Zeile mit Uhr).
 
 ## Medien
 - `medien/` – KI-Bilder (Sprichwörter, Franchise), im Repo und online.
+  - `medien/flaggen/` – Flaggen als SVG, gezeichnet von `python werkzeug/flaggen.py` (ohne Wappen; neue Flagge dort ergänzen).
+  - `medien/zoom/` – Fotos für „Zoom-Bild“, frei lizenziert von Wikimedia Commons (`python werkzeug/zoom_fotos.py`,
+    Bildnachweise in `quellen.json` und bei der Auflösung). Zoompunkt je Bild (`x`, `y` in %) in `spiele/zoom.js`.
 - `medien_lokal/` – Bilder realer Personen (FaceMorph). **Nicht im Repo** (`.gitignore`), liegen nur in OneDrive.
   - Lokal gestartet zeigt die App die Bilder direkt.
   - Online (GitHub Pages) erscheint stattdessen „Bild 01 · OneDrive-Ordner …“ mit Knopf **In OneDrive öffnen**
@@ -48,6 +51,14 @@ Satz A = deine Bilder aus der PPT; B und C je Stufe sind lokal gemorpht.
    (Gesichtspunkte mit MediaPipe, klassisches Morphing; Modell wird beim ersten Start geladen).
 4. Einträge in `spiele/facemorph.js` ergänzen (Lösung + Bildnachweis als `info`).
 Voraussetzung: `pip install mediapipe opencv-python scipy`.
+
+## Spiele mit eigener Bedienung
+- **Schätzen:** Das Team, das dran ist, tippt eine Rubrik an (Physik, Natur, Kultur, Film, Musik, Personen, Sport).
+  Tipps der Teams ins Feld eintragen → „Auflösen“ vergibt die Punkte automatisch (am nächsten +3, genau +5).
+  Ohne Eintrag: nach dem Auflösen von Hand +3 vergeben. Danach wählt das nächste Team.
+- **Höher oder tiefer:** Je Team A oder B antippen, dann „Auflösen“.
+- **Tabu:** wie Activity; die verbotenen Wörter stehen rot unter dem Begriff.
+- **Zoom-Bild:** „Rauszoomen“ in 5 Stufen; wer früh richtig liegt, bekommt mehr Punkte (5 · 4 · 3 · 2 · 1).
 
 ## Neue Spiele oder Fragen
 Format und Mechaniken: [docs/SPIELFORMAT.md](docs/SPIELFORMAT.md). Ideenliste: [docs/IDEEN.md](docs/IDEEN.md).

@@ -1,17 +1,17 @@
 # Ideen für weitere Spiele
 
-Noch nicht gebaut. Tim wählt aus; dann als `spiele/<id>.js` nach `docs/SPIELFORMAT.md` anlegen.
+Tim wählt aus; „✓ gebaut“ = schon als Spiel umgesetzt. Sonst dann als `spiele/<id>.js` nach `docs/SPIELFORMAT.md` anlegen.
 Spalte „Mechanik“: welche vorhandene Mechanik passt (neu = braucht Code).
 
 ## Wissen und Rätsel
 | Nr | Spiel | Kurz | Mechanik |
 |---|---|---|---|
-| 1 | Schätzen | „Wie viele Gummibärchen im Glas?“, „Wie hoch ist der Eiffelturm?“ – wer am nächsten liegt, gewinnt | platzierung |
-| 2 | Höher oder tiefer | Zwei Dinge – was ist größer, älter, teurer, schwerer? Alle Teams zeigen zugleich | wahl (2 Optionen) |
+| 1 | ✓ gebaut: Schätzen | „Wie viele Gummibärchen im Glas?“, „Wie hoch ist der Eiffelturm?“ – wer am nächsten liegt, gewinnt | platzierung |
+| 2 | ✓ gebaut: Höher oder tiefer | Zwei Dinge – was ist größer, älter, teurer, schwerer? Alle Teams zeigen zugleich | wahl (2 Optionen) |
 | 3 | Zeitstrahl | Vier Ereignisse/Erfindungen in die richtige Reihenfolge bringen | zettel |
 | 4 | Nenne fünf … | 30 Sekunden: fünf Länder mit A, fünf Hunderassen … ein Team nach dem anderen | begriffe (Variante) |
-| 5 | Flaggen und Umrisse | Länderflagge oder Umriss als Bild erkennen (SVG, keine Bildrechte nötig) | buzzer |
-| 6 | Zoom-Bild | Extreme Nahaufnahme, zoomt schrittweise heraus – je früher richtig, desto mehr Punkte | neu (Zoomstufen) |
+| 5 | ✓ gebaut: Flaggen und Umrisse | Länderflagge oder Umriss als Bild erkennen (SVG, keine Bildrechte nötig) | buzzer |
+| 6 | ✓ gebaut: Zoom-Bild | Extreme Nahaufnahme, zoomt schrittweise heraus – je früher richtig, desto mehr Punkte | neu (Zoomstufen) |
 | 7 | Rebus / Bilderrätsel | Wörter aus Bildern und Silben zusammensetzen (KI-Bilder) | buzzer |
 | 8 | Anagramme | Buchstabensalat: „LEHRERZIMMER“ durcheinander | buzzer |
 | 9 | Fake-Definition | Seltenes Wort, jedes Team erfindet eine Erklärung, eine echte ist dabei – alle stimmen ab | neu |
@@ -27,12 +27,12 @@ Spalte „Mechanik“: welche vorhandene Mechanik passt (neu = braucht Code).
 | 15 | Intro-Quiz | Nur die ersten 3 Sekunden – je kürzer, desto mehr Punkte | buzzer |
 | 16 | Summen | Eine Person summt ein Lied, das eigene Team rät, 30 Sekunden | begriffe |
 | 17 | Geräusche raten | Alltagsgeräusche (Tiere, Maschinen) – Audiodateien lokal | buzzer |
-| 18 | Emoji-Songs | Liedtitel als Emoji-Folge | buzzer |
+| 18 | ✓ gebaut: Emoji-Songs | Liedtitel als Emoji-Folge | buzzer |
 
 ## Kreativ und Darstellen
 | Nr | Spiel | Kurz | Mechanik |
 |---|---|---|---|
-| 19 | Tabu | Begriff erklären ohne die fünf verbotenen Wörter | begriffe + Tabu-Wörter |
+| 19 | ✓ gebaut: Tabu | Begriff erklären ohne die fünf verbotenen Wörter | begriffe + Tabu-Wörter |
 | 20 | Standbild | Team stellt eine Filmszene als Standbild, die anderen raten | buzzer |
 | 21 | Stille Post gezeichnet | Begriff → Zeichnung → Begriff → Zeichnung durch das Team; wie viel kommt an? | frei |
 | 22 | Blind zeichnen | Zeichnen mit geschlossenen Augen, Team rät | begriffe |
