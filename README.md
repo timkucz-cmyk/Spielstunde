@@ -31,9 +31,23 @@ Ein festes Design: **Stadion** (TV-Grafik mit Punkte-Bauchbinde unten, Nachtblau
 Neon-Teamfarben, Platz und Trend-Pfeile, Live-Zeile mit Uhr).
 
 ## Medien
-- `medien/` – KI-Bilder (Sprichwörter, Franchise), im Repo.
-- `medien_lokal/` – Bilder realer Personen (FaceMorph) oder fremde Medien. **Nicht im Repo**
-  (`.gitignore`), funktionieren nur beim lokalen Start.
+- `medien/` – KI-Bilder (Sprichwörter, Franchise), im Repo und online.
+- `medien_lokal/` – Bilder realer Personen (FaceMorph). **Nicht im Repo** (`.gitignore`), liegen nur in OneDrive.
+  - Lokal gestartet zeigt die App die Bilder direkt.
+  - Online (GitHub Pages) erscheint stattdessen „Bild 01 · OneDrive-Ordner …“ mit Knopf **In OneDrive öffnen**
+    (nur mit deiner Anmeldung erreichbar). Die Ordner-Adressen stehen oben in `spiele/facemorph.js` (`ONEDRIVE`).
+  - Dateinamen sind nur Nummern, damit die Lösung beim Durchblättern nicht sichtbar ist.
+
+## FaceMorph-Sätze erzeugen (ohne App, ohne ChatGPT)
+Satz A = deine Bilder aus der PPT; B und C je Stufe sind lokal gemorpht.
+1. Paare in `werkzeug/facemorph_paare.json` eintragen (Satzordner → Liste von Namenspaaren).
+2. `python werkzeug/commons_fotos.py --paare werkzeug/facemorph_paare.json` – lädt frei lizenzierte Porträts
+   von Wikimedia Commons nach `medien_lokal/facemorph/quellen/` (Urheber/Lizenz in `quellen.json`).
+   Schlechtes Foto? Unter `"dateien"` einen anderen Commons-Dateinamen für die Person eintragen.
+3. `python werkzeug/facemorph.py --paare werkzeug/facemorph_paare.json` – erzeugt `medien_lokal/facemorph/<Satz>/01.jpg …`
+   (Gesichtspunkte mit MediaPipe, klassisches Morphing; Modell wird beim ersten Start geladen).
+4. Einträge in `spiele/facemorph.js` ergänzen (Lösung + Bildnachweis als `info`).
+Voraussetzung: `pip install mediapipe opencv-python scipy`.
 
 ## Neue Spiele oder Fragen
 Format und Mechaniken: [docs/SPIELFORMAT.md](docs/SPIELFORMAT.md). Ideenliste: [docs/IDEEN.md](docs/IDEEN.md).

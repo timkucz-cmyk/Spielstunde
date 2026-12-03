@@ -1,0 +1,100 @@
+{
+  "saetze": {
+    "7-10_B": [
+      [
+        "Billie Eilish",
+        "Ariana Grande"
+      ],
+      [
+        "Kylian Mbappé",
+        "Erling Haaland"
+      ],
+      [
+        "Ed Sheeran",
+        "Harry Styles"
+      ],
+      [
+        "Selena Gomez",
+        "Miley Cyrus"
+      ],
+      [
+        "Jamal Musiala",
+        "Florian Wirtz"
+      ]
+    ],
+    "7-10_C": [
+      [
+        "Dua Lipa",
+        "Rihanna"
+      ],
+      [
+        "Jenna Ortega",
+        "Millie Bobby Brown"
+      ],
+      [
+        "Lewis Hamilton",
+        "Max Verstappen"
+      ],
+      [
+        "Sabrina Carpenter",
+        "Olivia Rodrigo"
+      ],
+      [
+        "Timothée Chalamet",
+        "Robert Pattinson"
+      ]
+    ],
+    "11-13_B": [
+      [
+        "Olaf Scholz",
+        "Friedrich Merz"
+      ],
+      [
+        "Leonardo DiCaprio",
+        "Brad Pitt"
+      ],
+      [
+        "Angela Merkel",
+        "Ursula von der Leyen"
+      ],
+      [
+        "Katy Perry",
+        "Lady Gaga"
+      ],
+      [
+        "Elon Musk",
+        "Mark Zuckerberg"
+      ]
+    ],
+    "11-13_C": [
+      [
+        "Emma Watson",
+        "Margot Robbie"
+      ],
+      [
+        "Keanu Reeves",
+        "Johnny Depp"
+      ],
+      [
+        "Ryan Gosling",
+        "Ryan Reynolds"
+      ],
+      [
+        "Roger Federer",
+        "Rafael Nadal"
+      ],
+      [
+        "Thomas Müller",
+        "Manuel Neuer"
+      ]
+    ]
+  },
+  "dateien": {
+    "Roger Federer": "Roger Federer 2015 (cropped).jpg",
+    "Thomas Müller": "2019147201815 2019-05-27 Fussball 1.FC Kaiserslautern vs FC Bayern München - Sven - 1D X MK II - 2718 - B70I1018 (cropped).jpg",
+    "Johnny Depp": "Johnny Depp Festival de Cannes 2023.jpg"
+  },
+  "anteile": {
+    "Ed Sheeran + Harry Styles": 0.6
+  }
+}

@@ -5,3 +5,5 @@ medien_lokal/
 Thumbs.db
 desktop.ini
 .claude/
+werkzeug/modelle/
+__pycache__/

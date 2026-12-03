@@ -51,11 +51,23 @@
     return box;
   }
 
-  function bildElement(pfad) {
+  /* Bild anzeigen; fehlt es (z. B. online bei medien_lokal/), auf den OneDrive-Ordner verweisen */
+  function bildElement(pfad, def) {
     var img = h("img", { class: "eintrag-bild", src: pfad, alt: "", onclick: function () {
       el("bildGross").src = pfad; el("bildOverlay").hidden = false;
     } });
     img.addEventListener("error", function () {
+      var teile = pfad.split("/"), ordner = teile[teile.length - 2], datei = teile[teile.length - 1];
+      var od = def && def.onedrive, url = typeof od === "string" ? od : (od && od[ordner]);
+      if (url) {
+        img.replaceWith(h("div", { class: "bild-onedrive" }, [
+          h("div", { class: "bild-onedrive-nr", text: "Bild " + datei.replace(/\.\w+$/, "") }),
+          h("div", { class: "bild-onedrive-ort", text: "OneDrive-Ordner „" + ordner + "“" }),
+          h("a", { class: "btn btn-primaer", href: url, target: "spielstunde_onedrive", rel: "noopener", text: "📁 In OneDrive öffnen" }),
+          h("div", { class: "bild-onedrive-tipp", text: "Ordner bleibt im Tab offen – dort mit → weiterblättern." })
+        ]));
+        return;
+      }
       img.replaceWith(h("div", { class: "bild-fehlt", text: "Bild fehlt: " + pfad + (pfad.indexOf("medien_lokal") === 0 ? " (liegt nur lokal, siehe README)" : "") }));
     });
     return img;
@@ -65,7 +77,7 @@
   function medium(e, def) {
     var kinder = [];
     if (e.emoji) kinder.push(h("div", { class: "eintrag-emoji", text: e.emoji }));
-    if (e.bild) kinder.push(bildElement(e.bild));
+    if (e.bild) kinder.push(bildElement(e.bild, def));
     if (e.f) kinder.push(h("div", { class: "eintrag-frage", text: e.f }));
     if (e.sprich) {
       kinder.push(h("div", { class: "knopf-reihe mitte" }, [

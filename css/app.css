@@ -173,6 +173,10 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 .eintrag-text { font-size: 24px; max-width: 50ch; line-height: 1.4; background: var(--bg-3); padding: 14px 18px; border-radius: 10px; }
 .eintrag-bild { max-width: 100%; max-height: 56vh; border-radius: 12px; cursor: zoom-in; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .bild-fehlt { padding: 40px; border: 2px dashed var(--linie); border-radius: 12px; color: var(--fg-3); }
+.bild-onedrive { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 36px 28px; border: 2px dashed currentColor; }
+.bild-onedrive-nr { font-family: var(--schrift-titel); font-weight: 800; font-size: clamp(48px, 6vw, 84px); line-height: 1; text-transform: uppercase; }
+.bild-onedrive-ort { font-size: 22px; opacity: .75; }
+.bild-onedrive-tipp { font-size: 15px; opacity: .65; }
 .eintrag-unten { margin-top: 10px; }
 .loesung { margin: 14px auto; background: color-mix(in srgb, var(--ok) 14%, var(--bg-2)); border: 2px solid var(--ok); border-radius: var(--radius); padding: 14px 20px; text-align: center; display: flex; flex-direction: column; gap: 4px; animation: reinploppen .35s ease-out; }
 .loesung b { font-family: var(--schrift-titel); font-size: 34px; line-height: 1.1; }

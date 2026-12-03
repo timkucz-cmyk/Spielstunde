@@ -14,7 +14,8 @@ Turnier-Web-App für Off-Topic-Spielstunden (Tim Eichhorn, LMG Uetersen). Nutzer
 ## Datenschutz
 - `classes/` (Namenstrainer) nie ins Repo; wird nur im Browser per Ordnerauswahl gelesen.
 - Klarnamen nur in `sessionStorage`, nie in `localStorage`.
-- Bilder realer Personen nur in `medien_lokal/` (gitignored).
+- Bilder realer Personen nur in `medien_lokal/` (gitignored, liegt in Tims OneDrive). Online verweist die App per Knopf auf den OneDrive-Ordner (`ONEDRIVE` in `spiele/facemorph.js`), nie Bilder realer Personen ins Repo oder auf öffentliche Links.
+- FaceMorph ohne ChatGPT: `werkzeug/commons_fotos.py` (nur frei lizenzierte Commons-Fotos, Bildnachweis als `info`) + `werkzeug/facemorph.py` (lokales Morphing).
 - Keine Liedtexte (Urheberrecht).
 
 ## Aufbau
