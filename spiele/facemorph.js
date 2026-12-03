@@ -7,9 +7,13 @@
    Ordner facemorph oder je Satzordner eine eigene. */
 (function () {
   var M = "medien_lokal/facemorph/";
-  // OneDrive-Webadresse(n): Ordner im Browser auf onedrive.live.com oeffnen, Adresse kopieren.
+  // OneDrive-Webadresse des Ordners facemorph (Tim, 2026-12-03); je Satz der Unterordner (Pfad in id=).
+  var OD = "https://onedrive.live.com/my?id=%2Fpersonal%2F4c55ce7a06a859ae%2FDocuments%2FSchule%2FVorlagen%2FKI%5FTools%2FSpielstunde%2Fmedien%5Flokal%2Ffacemorph";
+  var OD_VIEW = "&viewid=1914fadc%2D518d%2D491e%2Dbb67%2D392a85d07f41";
+  function od(satz) { return OD + "%2F" + satz.replace(/-/g, "%2D").replace(/_/g, "%5F") + OD_VIEW; }
   var ONEDRIVE = {
-    "A": "", "7-10_B": "", "7-10_C": "", "11-13_B": "", "11-13_C": ""
+    "A": od("A"), "7-10_B": od("7-10_B"), "7-10_C": od("7-10_C"),
+    "11-13_B": od("11-13_B"), "11-13_C": od("11-13_C")
   };
   var A = [
     { bild: M + "A/01.jpg", a: "Zendaya + Tom Holland" },
