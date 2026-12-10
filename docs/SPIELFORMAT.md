@@ -47,6 +47,11 @@ Ein Satz darf in mehreren Altersstufen vorkommen (Variable vorher definieren und
 | `vergleich` | Höher oder tiefer: zwei Karten, alle Teams stimmen A/B ab, Auflösung zeigt beide Werte | `{f:"Was ist höher?", o:[["Eiffelturm","330 m"],["Kölner Dom","157 m"]], r:0, info:""}` | `punkte` |
 | `zoom` | Bild startet stark vergrößert, „Rauszoomen“ in Stufen; je früher erkannt, desto mehr Punkte; falsch = gesperrt | `{bild:"medien/…", a:"Lösung", x:40, y:55, info:"Bildnachweis"}` (`x`,`y` = Zoompunkt in %) | `zoomStufen:[14,8,4,2,1]`, `zoomPunkte:[5,4,3,2,1]` |
 
+Punkte anpassen: Die Lehrkraft kann im Turnier `punkte`, `punkteExakt`, `punkteWahl[].p`, `jeBegriffe` (+ `punkteJe`, Standard 1),
+`punkteReihe` und `zoomPunkte` ändern (`js/turnier.js`, `punktFelder`). Neue Mechaniken lesen Punktwerte deshalb immer aus `def`;
+ist ein Wert angepasst, setzt die App `def.punkteFest` (dann gilt `def.punkte` auch vor `p` im Eintrag).
+`begriffe` bekommt in `ctx.reserve` die Einträge der anderen Sätze der Stufe und nutzt sie, wenn der Satz aufgebraucht ist.
+
 Tabu: `begriffe` mit Einträgen `{b:"Begriff", tabu:["…","…","…","…"]}` – die verbotenen Wörter erscheinen rot unter dem Begriff.
 
 ## Altersstufen

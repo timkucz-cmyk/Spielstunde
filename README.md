@@ -22,6 +22,15 @@ Altersstufe und Fragensatz wählen, Teams auslosen, dann das Turnier mit laufend
 6. **Zeichenfläche:** „✏ Zeichenfläche“ öffnet eine Vollbild-Fläche für Stift oder Finger (z. B. Tablet am Beamer).
    Bei Montagsmaler (und Activity-Modus „Zeichnen“): „Gezeichnet wird: hier auf dem Tablet“ – der Begriff
    erscheint dann nur beim Gedrückthalten, die Fläche wird bei jedem neuen Begriff geleert.
+7. **Punkte je Spiel:** „⚙ Punkte anpassen“ unter den Regeln – Werte mit − / + ändern (z. B. Songs: Titel +1
+   statt +2), „Standard“ setzt zurück. Gilt ab sofort, schon vergebene Punkte bleiben. Die Einstellung bleibt
+   für dieses Spiel im laufenden Turnier erhalten.
+8. **Freie Punktevergabe:** „✍ Freie Punktevergabe“ schaltet die Punkte des Spiels ab; stattdessen je Team
+   −1 / +1 / +2 / +3 / +5 / +10 oder eine eigene Zahl (auch negativ). Bei Partyspielen ohne eigene Wertung immer sichtbar.
+9. **Nochmal spielen:** „↻ Nochmal spielen“ im Spielkopf, im Punktestand nach „Spiel beenden“ oder auf dem
+   Schlussbildschirm. Punkte bleiben, das Spiel startet mit dem nächsten Satz (Anzeige „Runde 2“).
+   Begriffsspiele (Montagsmaler, Activity, Tabu) nehmen nach dem gewählten Satz automatisch die Begriffe
+   der anderen Sätze dazu (Montagsmaler: 60 je Satz, 180 je Altersstufe).
 
 Der Stand wird im Browser gespeichert – nach einem Neuladen geht es weiter. Schülernamen werden
 nicht dauerhaft gespeichert (nur für die laufende Browsersitzung).

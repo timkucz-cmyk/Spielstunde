@@ -108,7 +108,8 @@
         ? h("button", { class: "btn btn-primaer", text: (wort || "Weiter") + " ▶", onclick: function () {
             gz.i++; gz.aufgedeckt = false; ctx.sichern(); ctx.neuZeichnen();
           } })
-        : h("span", { class: "notiz", text: "Letzte Runde – oben „Spiel beenden“." })
+        : h("span", { class: "notiz", text: "Letzte Runde – oben „Spiel beenden“." }),
+      gz.i >= n - 1 && ctx.nochmal ? h("button", { class: "btn btn-sekundaer", text: "↻ Nochmal spielen", onclick: ctx.nochmal }) : null
     ]);
   }
 
@@ -243,10 +244,15 @@
 
   /* ---------- begriffe: Activity, Montagsmaler ---------- */
   M.begriffe = function (ctx) {
-    var gz = ctx.gz, E = ctx.eintraege, def = ctx.def;
-    if (!E.length) return leer(ctx);
-    var modi = def.modi || ["Erklären"], je = def.jeBegriffe || 1;
-    if (!gz.ordnung || gz.ordnung.length !== E.length) { gz.ordnung = S.mischen(E.map(function (x, i) { return i; })); gz.pos = 0; }
+    var gz = ctx.gz, eigen = ctx.eintraege, def = ctx.def;
+    if (!eigen.length) return leer(ctx);
+    // Erst der gewaehlte Satz, danach Nachschub aus den anderen Saetzen der Stufe
+    var E = eigen.concat(ctx.reserve || []);
+    var modi = def.modi || ["Erklären"], je = def.jeBegriffe || 1, pj = def.punkteJe == null ? 1 : def.punkteJe;
+    if (!gz.ordnung || gz.ordnung.length !== E.length) {
+      var idx = E.map(function (x, i) { return i; });
+      gz.ordnung = S.mischen(idx.slice(0, eigen.length)).concat(S.mischen(idx.slice(eigen.length))); gz.pos = 0;
+    }
     gz.team = gz.team || 0; gz.modus = gz.modus || 0; gz.ergebnisse = gz.ergebnisse || [];
     gz.anzeige = gz.anzeige || "offen";
     var runde = null;
@@ -307,7 +313,7 @@
     }
     function rundeEnde() {
       if (!runde) return;
-      var p = Math.floor(runde.n / je);
+      var p = Math.floor(runde.n / je) * pj;
       gz.ergebnisse.push({ team: gz.team, modus: modi[gz.modus % modi.length], n: runde.n, p: p });
       if (p) ctx.punkte(gz.team, p, def.titel);
       runde = null;
@@ -321,7 +327,7 @@
     karte.appendChild(h("div", { class: "begriff-bereit" }, [
       h("div", { class: "begriff-modus", text: modi[gz.modus % modi.length] }),
       h("div", { class: "begriff-text klein", text: "Team " + t.name + " ist dran" }),
-      h("div", { class: "notiz", text: (je > 1 ? je + " Begriffe = 1 Punkt" : "1 Begriff = 1 Punkt") + " · " + S.fmt(def.zeit || 90) })
+      h("div", { class: "notiz", text: (je > 1 ? je + " Begriffe" : "1 Begriff") + " = " + (pj === 1 ? "1 Punkt" : pj + " Punkte") + " · " + S.fmt(def.zeit || 90) })
     ]));
     ctx.box.appendChild(h("div", { class: "begriff-buehne" + (aufTablet ? " mit-zeichnen" : "") }, aufTablet
       ? [h("div", { class: "begriff-oben" }, [stopuhr, karte, zaehler]), aktionen, flaeche]
@@ -332,7 +338,8 @@
         return h("span", { class: "ergebnis", text: teamName(ctx, r.team) + " · " + r.modus + ": " + r.n + " → +" + r.p });
       })));
     }
-    if (gz.pos >= E.length) ctx.box.appendChild(h("p", { class: "notiz", text: "Alle Begriffe dieses Satzes waren schon dran – es geht von vorn los." }));
+    if (gz.pos >= E.length) ctx.box.appendChild(h("p", { class: "notiz", text: "Alle " + E.length + " Begriffe waren schon dran – es geht von vorn los." }));
+    else if (gz.pos >= eigen.length) ctx.box.appendChild(h("p", { class: "notiz", text: "Satz aufgebraucht – Begriffe kommen jetzt aus den anderen Sätzen (noch " + (E.length - gz.pos) + ")." }));
   };
 
   /* ---------- stirn: Wer bin ich? ---------- */
@@ -422,7 +429,7 @@
     var gz = ctx.gz, E = ctx.eintraege, def = ctx.def;
     if (!E.length) return leer(ctx);
     gz.i = gz.i || 0; gz.sieger = gz.sieger || {};
-    var e = E[gz.i], p = e.p || def.punkte || 2, sieger = gz.sieger[gz.i];
+    var e = E[gz.i], p = (def.punkteFest ? def.punkte : e.p || def.punkte) || 2, sieger = gz.sieger[gz.i];
     ctx.box.appendChild(fortschritt(gz.i, E.length, "Auftrag"));
     ctx.box.appendChild(h("div", { class: "auftrag-karte" }, [
       h("div", { class: "auftrag-vor", text: def.vorsatz || "Hol mir …" }),
@@ -513,7 +520,7 @@
   /* ---------- frei: nur Regeln, Punkte per Leiste ---------- */
   M.frei = function (ctx) {
     var def = ctx.def;
-    var k = [h("p", { text: "Punkte über die Punkteleiste oben vergeben (+1 / +5 / −1)." })];
+    var k = [h("p", { text: "Punkte frei vergeben – oben in der Punktevergabe oder in der Punkteleiste." })];
     if (def.link) k.push(h("a", { class: "btn btn-sekundaer", href: def.link.url, target: "_blank", rel: "noopener", text: "🔗 " + def.link.t }));
     ctx.box.appendChild(h("div", { class: "leer-hinweis" }, k));
   };

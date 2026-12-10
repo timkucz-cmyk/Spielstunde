@@ -143,11 +143,122 @@
       if (lauf().status[z().auswahl[j]] === "offen") { naechster = j; break; }
     }
     sichern();
-    if (status === "gespielt") zeigeStand("Punktestand nach „" + S.spiele[id].titel + "“");
+    if (status === "gespielt") zeigeStand("Punktestand nach „" + S.spiele[id].titel + "“", id);
     if (naechster < 0) { renderAblauf(); renderBuehne(); return; }
     lauf().aktuell = naechster; sichern();
     renderAblauf(); renderBuehne();
   }
+
+  /* ---------- Einstellungen je Spiel: Punkte anpassen, freie Vergabe ---------- */
+  var STANDARD = { zettel: 2, buzzer: 3, stirn: 5, wahl: 2, auftrag: 2, duell: 3, schaetzen: 3, vergleich: 2 };
+  var PUNKTE_TEXT = { zettel: "je richtige Antwort", buzzer: "richtig", stirn: "erraten", wahl: "Lüge gefunden",
+    auftrag: "je Auftrag", duell: "Duellsieg", schaetzen: "am nächsten dran", vergleich: "richtig getippt" };
+
+  // Einstellungen bleiben ueber "Nochmal spielen" hinweg erhalten
+  function einst(id) { var l = lauf(); l.einst = l.einst || {}; return (l.einst[id] = l.einst[id] || {}); }
+  function anzahlPlaetze() { return Math.min(6, Math.max(3, z().teams.length)); }
+
+  // Einstellbare Punktwerte eines Spiels: [{k, t, v, std}]
+  function punktFelder(def, w) {
+    var m = def.mechanik, f = [];
+    function feld(k, t, std, min) { f.push({ k: k, t: t, std: std, min: min || 0, v: w[k] != null ? w[k] : std }); }
+    if (m === "buzzer" && def.punkteWahl) def.punkteWahl.forEach(function (x, k) { feld("wahl" + k, x.t, x.p); });
+    else if (m === "begriffe") { feld("jeBegriffe", "Je Begriffe", def.jeBegriffe || 1, 1); feld("punkteJe", "→ Punkte", def.punkteJe == null ? 1 : def.punkteJe); }
+    else if (m === "platzierung") {
+      var r = def.punkteReihe || [5, 3, 1];
+      for (var k = 0; k < Math.max(r.length, anzahlPlaetze()); k++) feld("platz" + k, (k + 1) + ". Platz", r[k] || 0);
+    }
+    else if (m === "zoom") (def.zoomPunkte || [5, 4, 3, 2, 1]).forEach(function (p, k) { feld("zoom" + k, "Zoomstufe " + (k + 1), p); });
+    else if (STANDARD[m] != null) {
+      feld("punkte", PUNKTE_TEXT[m], def.punkte || STANDARD[m]);
+      if (m === "schaetzen") feld("punkteExakt", "genau getroffen", def.punkteExakt || def.punkte || STANDARD[m]);
+    }
+    return f;
+  }
+  function angepasst(f) { return f.some(function (x) { return x.v !== x.std; }); }
+
+  // Spieldefinition mit den eingestellten Werten (Prototyp = Original)
+  function mitEinst(def, w) {
+    var f = punktFelder(def, w || {}), v = {};
+    if (!angepasst(f)) return def;
+    f.forEach(function (x) { v[x.k] = x.v; });
+    var d = Object.create(def);
+    if (def.mechanik === "buzzer" && def.punkteWahl) d.punkteWahl = def.punkteWahl.map(function (x, k) { return { t: x.t, p: v["wahl" + k] }; });
+    if (v.punkte != null) { d.punkte = v.punkte; d.punkteFest = true; }
+    if (v.punkteExakt != null) d.punkteExakt = v.punkteExakt;
+    if (v.jeBegriffe != null) { d.jeBegriffe = v.jeBegriffe; d.punkteJe = v.punkteJe; }
+    if (v.platz0 != null) d.punkteReihe = f.map(function (x) { return x.v; });
+    if (v.zoom0 != null) d.zoomPunkte = f.map(function (x) { return x.v; });
+    return d;
+  }
+  function kurzText(f) {
+    return f.map(function (x) { return x.t + " " + (x.k === "jeBegriffe" ? x.v : "+" + x.v); }).join(" · ");
+  }
+
+  function einstLeiste(id, def, gz) {
+    var e = einst(id), w = e.werte = e.werte || {}, f = punktFelder(def, w), frei = def.mechanik === "frei";
+    var leiste = h("div", { class: "einst-leiste" }, [
+      f.length ? h("button", { class: "chip" + (e.offen ? " aktiv" : ""), text: "⚙ Punkte anpassen",
+        onclick: function () { e.offen = !e.offen; sichern(); renderBuehne(); } }) : null,
+      !frei ? h("button", { class: "chip" + (e.frei ? " aktiv" : ""), text: e.frei ? "✍ Freie Punktevergabe: an" : "✍ Freie Punktevergabe",
+        onclick: function () { e.frei = !e.frei; sichern(); renderBuehne(); } }) : null,
+      f.length && angepasst(f) && !e.frei ? h("span", { class: "einst-info", text: "Punkte: " + kurzText(f) }) : null,
+      e.frei ? h("span", { class: "einst-info", text: "Die Spielknöpfe vergeben keine Punkte." }) : null
+    ]);
+    var box = h("div", { class: "einst" }, [leiste]);
+    if (e.offen && f.length) {
+      box.appendChild(h("div", { class: "einst-felder" }, f.map(function (x) {
+        function setze(n) { w[x.k] = Math.max(x.min, n); sichern(); renderBuehne(); }
+        return h("div", { class: "einst-feld" + (x.v !== x.std ? " geaendert" : "") }, [
+          h("span", { class: "einst-name", text: x.t }),
+          h("button", { class: "mini gross", text: "−", onclick: function () { setze(x.v - 1); } }),
+          h("b", { class: "einst-wert", text: String(x.v) }),
+          h("button", { class: "mini gross", text: "+", onclick: function () { setze(x.v + 1); } })
+        ]);
+      }).concat([
+        h("button", { class: "btn btn-leise", text: "Standard", disabled: !angepasst(f), onclick: function () { e.werte = {}; sichern(); renderBuehne(); } }),
+        h("span", { class: "notiz", text: "Gilt ab jetzt, schon vergebene Punkte bleiben." })
+      ])));
+    }
+    if (e.frei || frei) box.appendChild(freiVergabe());
+    return box;
+  }
+
+  // Freie Punktevergabe: je Team feste Schritte und eine eigene Zahl
+  function freiVergabe() {
+    return h("div", { class: "frei-vergabe" }, z().teams.map(function (t, ti) {
+      var eingabe = h("input", { type: "number", class: "frei-zahl", placeholder: "±" });
+      function eigene() { var n = parseInt(eingabe.value, 10); if (n) { punkte(ti, n, "frei"); eingabe.value = ""; } }
+      eingabe.addEventListener("keydown", function (ev) { if (ev.key === "Enter") eigene(); });
+      return h("div", { class: "frei-zeile", style: { "--team": t.farbe } }, [
+        h("span", { class: "frei-name", text: t.name }),
+        h("span", { class: "frei-punkte", text: String(t.punkte) }),
+        h("span", { class: "frei-knoepfe" }, [-1, 1, 2, 3, 5, 10].map(function (n) {
+          return h("button", { class: "btn " + (n < 0 ? "btn-leise" : "btn-ok"), text: (n > 0 ? "+" : "−") + Math.abs(n),
+            onclick: function () { punkte(ti, n, "frei"); renderFreiPunkte(); } });
+        }).concat([eingabe, h("button", { class: "btn btn-leise", text: "OK", onclick: function () { eigene(); renderFreiPunkte(); } })]))
+      ]);
+    }));
+  }
+  function renderFreiPunkte() {
+    document.querySelectorAll(".frei-zeile").forEach(function (zl, ti) {
+      var t = z().teams[ti]; if (t) zl.querySelector(".frei-punkte").textContent = String(t.punkte);
+    });
+  }
+
+  /* ---------- Nochmal spielen: Punkte bleiben, naechster Satz ---------- */
+  function nochmal(id) {
+    S.mechaniken.stopp();
+    var l = lauf(), i = z().auswahl.indexOf(id); if (i < 0) return;
+    l.runden = l.runden || {}; l.runden[id] = (l.runden[id] || 0) + 1;
+    if (l.status[id] === "gespielt") { l.plaetzeVorher = l.plaetzeStart || null; l.plaetzeStart = plaetze(); }
+    l.status[id] = "offen";
+    l.spiel[id] = { gestartet: true };
+    l.aktuell = i;
+    el("standOverlay").hidden = true;
+    sichern(); renderAblauf(); renderBuehne(); renderLeiste();
+  }
+  function runde(id) { return ((lauf().runden || {})[id] || 0); }
 
   /* ---------- Buehne ---------- */
   function renderBuehne() {
@@ -158,26 +269,34 @@
       box.appendChild(h("div", { class: "buehne-ende" }, [
         h("p", { class: "kicker", text: "Alle Spiele erledigt" }),
         h("h2", { text: "Zeit für die Siegerehrung!" }),
-        h("button", { class: "btn btn-gross btn-primaer", text: "🏆 Siegerehrung", onclick: siegerehrung })
+        h("button", { class: "btn btn-gross btn-primaer", text: "🏆 Siegerehrung", onclick: siegerehrung }),
+        h("p", { class: "notiz", text: "Oder ein Spiel nochmal – die Punkte bleiben:" }),
+        h("div", { class: "knopf-reihe mitte" }, z().auswahl.filter(function (id) { return S.spiele[id]; }).map(function (id) {
+          return h("button", { class: "btn btn-leise", text: "↻ " + S.spiele[id].titel, onclick: function () { nochmal(id); } });
+        }))
       ]));
       return;
     }
     var id = aktuelleId(), def = S.spiele[id];
     if (!def) { box.textContent = "Spiel „" + id + "“ fehlt."; return; }
     var rub = S.RUBRIKEN[def.rubrik] || { icon: "🎲", titel: "" };
-    var sz = S.satzFuer(def, z().stufe, z().satz);
+    var rd = runde(id), satzNr = z().satz + rd;
+    var sz = S.satzFuer(def, z().stufe, satzNr);
+    var reserve = [];
+    for (var k = 1; k < (sz.anzahl || 0); k++) reserve = reserve.concat(S.satzFuer(def, z().stufe, satzNr + k).eintraege || []);
     var gz = lauf().spiel[id] = lauf().spiel[id] || {};
     var st = lauf().status[id];
 
     var kopf = h("div", { class: "spiel-kopf rubrik-" + def.rubrik }, [
       h("div", { class: "spiel-kopf-text" }, [
         h("p", { class: "kicker", text: rub.icon + " " + rub.titel + " · Spiel " + (lauf().aktuell + 1) + " von " + z().auswahl.length +
-          (sz.index >= 0 ? " · Satz " + S.SATZNAMEN[sz.index] : "") }),
+          (sz.index >= 0 ? " · Satz " + S.SATZNAMEN[sz.index] : "") + (rd ? " · Runde " + (rd + 1) : "") }),
         h("h2", { class: "spiel-titel", text: def.titel })
       ]),
       h("div", { class: "spiel-kopf-knoepfe" }, [
         st !== "offen" ? h("span", { class: "status-pille", text: st === "gespielt" ? "gespielt" : "übersprungen" }) : null,
-        h("button", { class: "btn btn-leise", text: "⤼ Überspringen", onclick: function () { weiter("uebersprungen"); } }),
+        gz.gestartet || st !== "offen" ? h("button", { class: "btn btn-leise", text: "↻ Nochmal spielen", title: "Punkte bleiben, nächster Satz", onclick: function () { nochmal(id); } }) : null,
+        st === "offen" ? h("button", { class: "btn btn-leise", text: "⤼ Überspringen", onclick: function () { weiter("uebersprungen"); } }) : null,
         h("button", { class: "btn btn-primaer", text: "✓ Spiel beenden", onclick: function () { weiter("gespielt"); } })
       ])
     ]);
@@ -189,6 +308,7 @@
       def.material ? h("p", { class: "material", text: "🧰 " + def.material }) : null
     ]);
     box.appendChild(regeln);
+    box.appendChild(einstLeiste(id, def, gz));
 
     var flaeche = h("div", { class: "spielflaeche" });
     box.appendChild(flaeche);
@@ -204,17 +324,24 @@
     }
 
     var mech = S.mechaniken[def.mechanik] || S.mechaniken.frei;
+    var frei = !!einst(id).frei;
     mech({
-      def: def, eintraege: sz.eintraege || [], satzIndex: sz.index, box: flaeche,
+      def: mitEinst(def, einst(id).werte), eintraege: sz.eintraege || [], reserve: reserve, satzIndex: sz.index, box: flaeche,
       gz: gz, teams: z().teams, stufe: z().stufe,
-      punkte: punkte, sichern: sichern,
-      neuZeichnen: function () { renderBuehne(); }
+      // Freie Punktevergabe: die Spielknoepfe vergeben nichts
+      punkte: frei ? function () {} : punkte, sichern: sichern,
+      neuZeichnen: function () { renderBuehne(); },
+      nochmal: function () { nochmal(id); }
     });
   }
 
   /* ---------- Punktestand-Overlay ---------- */
-  function zeigeStand(titel) {
+  function zeigeStand(titel, nochmalId) {
     el("standTitel").textContent = titel || "Punktestand";
+    var nb = el("standNochmal");
+    nb.hidden = !nochmalId;
+    nb.textContent = nochmalId ? "↻ „" + S.spiele[nochmalId].titel + "“ nochmal" : "";
+    nb.onclick = nochmalId ? function () { nochmal(nochmalId); } : null;
     var box = el("standBalken"); box.innerHTML = "";
     var r = rang(), max = Math.max(1, r.length ? r[0].p : 1);
     r.forEach(function (x, platz) {
