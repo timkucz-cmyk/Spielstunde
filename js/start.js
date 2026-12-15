@@ -95,6 +95,7 @@
           h("span", { text: "≈ " + (def.dauer || 10) + " min" }),
           h("span", { text: satzInfo(def) })
         ]),
+        def.material ? h("span", { class: "kachel-material", title: "Material außer dem Beamer", text: "🧰 " + def.material }) : null,
         def.herkunft === "folien" ? h("span", { class: "kachel-badge", text: "aus deinen Folien" }) : h("span", { class: "kachel-badge neu", text: "neu" })
       ]);
       box.appendChild(kachel);
@@ -307,7 +308,17 @@
     el("zusammenfassung").innerHTML =
       "<b>" + z.auswahl.length + " Spiele</b> · ca. " + min + " min · " + S.esc(stufe ? stufe.titel : "") +
       " · Satz " + S.SATZNAMEN[z.satz] + " · " + z.teamAnzahl + " Teams";
+    // Material ausser dem Beamer fuer die gewaehlten Spiele
+    var mat = z.auswahl.filter(function (id) { return S.spiele[id] && S.spiele[id].material; });
+    if (mat.length) {
+      el("zusammenfassung").innerHTML += '<div class="material-liste">🧰 <b>Zusätzlich zum Beamer:</b> ' +
+        mat.map(function (id) { var d = S.spiele[id]; return "<span><i>" + S.esc(d.titel) + ":</i> " + S.esc(d.material) + "</span>"; }).join(" · ") +
+        "</div>";
+    }
     el("startBtn").disabled = !z.auswahl.length;
+    // feste Fussleiste waechst mit der Materialliste: Platz unten freihalten
+    var fuss = document.querySelector(".start-fuss"), haupt = document.querySelector(".start-main");
+    if (fuss && haupt) haupt.style.paddingBottom = Math.max(140, fuss.offsetHeight + 30) + "px";
   }
 
   el("startBtn").addEventListener("click", function () {

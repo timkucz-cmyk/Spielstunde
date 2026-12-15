@@ -84,6 +84,7 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 .kachel-icon { font-size: 28px; }
 .kachel-titel { font-family: var(--schrift-titel); font-weight: 700; font-size: 19px; line-height: 1.15; }
 .kachel-meta { display: flex; flex-direction: column; font-size: 13px; color: var(--fg-3); margin-top: auto; }
+.kachel-material { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--fg); background: color-mix(in srgb, var(--akzent) 14%, transparent); border-radius: 6px; padding: 3px 6px; margin-top: 4px; }
 .kachel-badge { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-3); }
 .kachel-badge.neu { color: var(--akzent-2); }
 .kachel-nr { position: absolute; top: -10px; left: -10px; width: 32px; height: 32px; border-radius: 50%; background: var(--akzent); color: var(--akzent-fg); display: grid; place-items: center; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
@@ -116,6 +117,8 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 
 .start-fuss { position: fixed; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--bg-2) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--linie); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; z-index: 10; }
 .start-zusammenfassung { color: var(--fg-2); }
+.material-liste { margin-top: 6px; color: var(--fg); font-size: 15px; line-height: 1.35; }
+
 
 /* ---------- Turnier ---------- */
 .punkteleiste { position: sticky; top: 0; z-index: 20; display: flex; gap: 10px; padding: 10px 16px; background: var(--kopf-bg); overflow-x: auto; }
