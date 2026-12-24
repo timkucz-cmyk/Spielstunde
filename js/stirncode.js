@@ -23,7 +23,7 @@
   }
   function linkLesen(hash) {
     var a = String(hash || "").replace(/^#/, "").split("."), st = S.STUFEN[+a[1]], kats = S.spiele.stirnraten.kategorien;
-    if (a.length !== 6 || !/^[a-z0-9]{5}$/.test(a[0]) || !st || !kats[+a[2]] || !(+a[3] > 0) || !(+a[4] > 0)) return null;
+    if (a.length !== 6 || !/^[a-z0-9]{5}$/.test(a[0]) || !st || !kats[+a[2]] || !kats[+a[2]][st.id] || !(+a[3] > 0) || !(+a[4] > 0)) return null;
     try {
       return { code: a[0], stufe: st.id, kat: +a[2], zeit: +a[3], runden: +a[4],
         teams: a[5].split("~").map(function (x, i) { return decodeURIComponent(x) || "Team " + (i + 1); }) };

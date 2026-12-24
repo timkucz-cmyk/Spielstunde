@@ -734,13 +734,15 @@
       ctx.box.appendChild(wahl("Runden je Team:", [2, 3, 4, 5], "runden", String));
       ctx.box.appendChild(wahl("Zeit je Runde:", [45, 60, 90], "zeit", function (w) { return w + " s"; }));
       ctx.box.appendChild(h("div", { class: "stirn-kats" }, K.map(function (kat, i) {
+        if (!kat[ctx.stufe]) return null;
         var alt = weg.indexOf(i) >= 0;
         return h("button", { class: "stirn-kat" + (alt ? " weg" : ""), onclick: function () { waehle(i); } }, [
           h("i", { text: kat.i }), h("span", {}, [kat.t, alt ? h("small", { text: "schon gespielt" }) : null])]);
       })));
       ctx.box.appendChild(h("div", { class: "knopf-reihe" }, [h("button", { class: "btn btn-leise", text: "🎲 Zufällige Kategorie", onclick: function () {
-        var neu = K.map(function (x, i) { return i; }).filter(function (i) { return weg.indexOf(i) < 0; });
-        waehle(S.mischen(neu.length ? neu : K.map(function (x, i) { return i; }))[0]);
+        var alle = K.map(function (x, i) { return i; }).filter(function (i) { return K[i][ctx.stufe]; });
+        var neu = alle.filter(function (i) { return weg.indexOf(i) < 0; });
+        waehle(S.mischen(neu.length ? neu : alle)[0]);
       } })]));
       return;
     }
