@@ -164,7 +164,7 @@
     function feld(k, t, std, min) { f.push({ k: k, t: t, std: std, min: min || 0, v: w[k] != null ? w[k] : std }); }
     if (m === "buzzer" && def.punkteWahl) def.punkteWahl.forEach(function (x, k) { feld("wahl" + k, x.t, x.p); });
     else if (m === "begriffe" || m === "gruppenstirn") { feld("jeBegriffe", "Je Begriffe", def.jeBegriffe || 1, 1); feld("punkteJe", "→ Punkte", def.punkteJe == null ? 1 : def.punkteJe); }
-    else if (m === "platzierung") {
+    else if (m === "platzierung" || m === "buchstaben") {
       var r = def.punkteReihe || [5, 3, 1];
       for (var k = 0; k < Math.max(r.length, anzahlPlaetze()); k++) feld("platz" + k, (k + 1) + ". Platz", r[k] || 0);
     }

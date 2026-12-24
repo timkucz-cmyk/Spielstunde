@@ -24,6 +24,7 @@ Turnier-Web-App für Off-Topic-Spielstunden (Tim Eichhorn, LMG Uetersen). Nutzer
 | `js/kern.js` | Registry `SPIELSTUNDE.spiel()`, Stufen, Speichern, Helfer `h()`, Töne, Vorlesen |
 | `js/teams.js` | Auslosen (Geschlechterregel aus dem Zufallsgenerator), Klassenordner lesen |
 | `js/mechaniken.js` | zettel, buzzer, begriffe, stirn, wahl, auftrag, platzierung, duell, frei |
+| `js/buchstaben.js` | Mechanik `buchstaben` (Buchstabenrunde), lädt nach `mechaniken.js` |
 | `js/turnier.js` | Punkteleiste, Ablauf, Bühne, Punktestand, Siegerehrung |
 | `js/start.js` | Startseite: Stufe, Satz, Spielauswahl, Teams |
 | `js/stirncode.js`, `js/stirn.js`, `stirn.html`, `css/stirn.css` | Stirnraten: Inhalt der QR-Codes, Seite der Gruppe am eigenen Gerät |

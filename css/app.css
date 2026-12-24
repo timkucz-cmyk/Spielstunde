@@ -374,3 +374,29 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 .frei-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .frei-knoepfe .btn { padding: 6px 14px; }
 .frei-zahl { width: 76px; padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--linie); background: var(--bg-2); color: var(--fg); font-size: 16px; }
+
+/* Buchstabenrunde */
+.bst-kats { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; margin-top: 12px; }
+.bst-kat { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; text-align: left; border: 2px solid var(--linie); border-radius: var(--radius-klein); background: var(--kopf-bg); color: var(--kopf-fg); font-family: var(--schrift-titel); font-weight: 800; font-size: 19px; line-height: 1.1; cursor: pointer; }
+.bst-kat:hover { border-color: var(--akzent); }
+.bst-kat i { font-style: normal; font-size: 24px; }
+.bst-kat.weg { opacity: .4; }
+.bst-kopf { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 4px 0 10px; }
+.bst-gross { min-width: 1.25em; padding: 0 .15em; text-align: center; background: #fff; color: #070d12; font-family: var(--schrift-titel); font-weight: 800; font-size: clamp(90px, 13vw, 170px); line-height: 1.05; border-radius: var(--radius-klein); }
+.bst-gross.dreht { opacity: .55; }
+.bst-thema { font-family: var(--schrift-titel); font-weight: 800; font-size: clamp(30px, 4vw, 56px); line-height: 1.1; }
+.bst-dran { width: fit-content; margin: 6px auto; padding: 4px 28px; background: var(--team); color: #070d12; font-family: var(--schrift-titel); font-weight: 800; font-size: clamp(30px, 4vw, 52px); line-height: 1.2; }
+.bst-uhr { display: flex; align-items: center; gap: 18px; max-width: 760px; margin: 8px auto; }
+.bst-zeit { min-width: 1.4em; text-align: right; font-family: var(--schrift-titel); font-weight: 800; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }
+.bst-balken { flex: 1; height: 18px; background: var(--bg-3); }
+.bst-balken i { display: block; height: 100%; background: var(--ok); }
+.bst-uhr.knapp .bst-zeit { color: var(--fehler); }
+.bst-uhr.knapp .bst-balken i { background: var(--fehler); }
+.bst-um { text-align: center; margin: 12px 0; color: var(--fehler); font-weight: 800; font-size: 26px; }
+.bst-teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.bst-team { display: flex; flex-direction: column; min-width: 130px; padding: 6px 14px; background: var(--bg-3); border-left: 8px solid var(--team); }
+.bst-team b { font-size: 19px; }
+.bst-team span { font-size: 15px; color: var(--fg-2); }
+.bst-team.dran { outline: 3px solid var(--team); }
+.bst-team.raus { opacity: .5; }
+.bst-team.raus b { text-decoration: line-through; }
