@@ -63,7 +63,10 @@
   }
 
   function satzInfo(def) {
-    if (def.kategorien) return def.kategorien.filter(function (k) { return k[z.stufe]; }).length + " Kategorien";
+    if (def.kategorien) return def.kategorien.filter(function (k) {
+      // Buchstabenrunde: ab = Stufenindex; Stirnraten: eine Liste je Stufe
+      return def.mechanik === "buchstaben" ? (k.ab || 0) <= S.STUFEN.map(function (s) { return s.id; }).indexOf(z.stufe) : k[z.stufe];
+    }).length + " Kategorien";
     if (!def.saetze) return "ohne Fragen";
     var n = S.anzahlSaetze(def, z.stufe);
     if (!n) return "keine Fragen für diese Stufe";

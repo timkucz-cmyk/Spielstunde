@@ -67,6 +67,9 @@ Voraussetzung: `pip install mediapipe opencv-python scipy`.
   Ohne Eintrag: nach dem Auflösen von Hand +3 vergeben. Danach wählt das nächste Team.
 - **Höher oder tiefer:** Je Team A oder B antippen, dann „Auflösen“.
 - **Tabu:** wie Activity; die verbotenen Wörter stehen rot unter dem Begriff.
+- **Buchstabenrunde:** Kategorie antippen (oder zufällig), Zeit je Antwort wählen, die App lost den Buchstaben.
+  Reihum nennt jedes Team einen Begriff: „✓ Gilt, weiter“ (oder Leertaste) startet die Zeit für das nächste Team, „✗ Raus“ wirft es raus.
+  Letztes Team +5, vorletztes +3, drittletztes +1 (anpassbar). „Letzter Schritt zurück“ korrigiert Vertipper samt Punkten.
 - **Zoom-Bild:** „Rauszoomen“ in 5 Stufen; wer früh richtig liegt, bekommt mehr Punkte (5 · 4 · 3 · 2 · 1).
 
 ## Neue Spiele oder Fragen
