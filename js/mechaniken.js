@@ -14,6 +14,7 @@
   M.stopp = function () {
     aktiveTimer.forEach(function (t) { clearInterval(t); });
     aktiveTimer = [];
+    if (stirnZu) stirnZu();
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     if (aktivesAudio) { try { aktivesAudio.stop(); } catch (e) { /* schon aus */ } aktivesAudio = null; }
   };
@@ -708,6 +709,108 @@
     unten.appendChild(tab);
     ctx.box.appendChild(unten);
     ctx.box.appendChild(nav(ctx, E.length, "Nächstes Bild"));
+  };
+
+  /* ---------- gruppenstirn: Stirnraten je Team am eigenen Geraet ----------
+     Kategorie waehlen -> Startcode zeigen -> Ergebniscodes einscannen.
+     gz: { runden, zeit, kat, code, erg: { teamNr: { n, p } } }. Seite der Gruppe: stirn.html */
+  var stirnZu = null;   // schliesst den offenen Scanner
+  M.gruppenstirn = function (ctx) {
+    var gz = ctx.gz, def = ctx.def, K = def.kategorien, je = def.jeBegriffe || 1, pj = def.punkteJe == null ? 1 : def.punkteJe;
+    var weg = S.zustand.lauf.stirnWeg = S.zustand.lauf.stirnWeg || [];   // schon gespielt in diesem Turnier
+    gz.runden = gz.runden || 3; gz.zeit = gz.zeit || 60; gz.erg = gz.erg || {};
+
+    function waehle(i) {
+      gz.kat = i; gz.code = S.stirn.neuerCode(); gz.erg = {};
+      ctx.sichern(); ctx.neuZeichnen();
+      var q = document.querySelector(".stirn-start"); if (q) q.scrollIntoView();   // Code ganz ins Bild
+    }
+    function wahl(titel, werte, k, text) {
+      return h("div", { class: "knopf-reihe" }, [h("span", { class: "notiz", text: titel })].concat(werte.map(function (w) {
+        return h("button", { class: "chip" + (gz[k] === w ? " aktiv" : ""), text: text(w), onclick: function () { gz[k] = w; ctx.sichern(); ctx.neuZeichnen(); } });
+      })));
+    }
+    if (gz.kat == null) {
+      ctx.box.appendChild(wahl("Runden je Team:", [2, 3, 4, 5], "runden", String));
+      ctx.box.appendChild(wahl("Zeit je Runde:", [45, 60, 90], "zeit", function (w) { return w + " s"; }));
+      ctx.box.appendChild(h("div", { class: "stirn-kats" }, K.map(function (kat, i) {
+        var alt = weg.indexOf(i) >= 0;
+        return h("button", { class: "stirn-kat" + (alt ? " weg" : ""), onclick: function () { waehle(i); } }, [
+          h("i", { text: kat.i }), h("span", {}, [kat.t, alt ? h("small", { text: "schon gespielt" }) : null])]);
+      })));
+      ctx.box.appendChild(h("div", { class: "knopf-reihe" }, [h("button", { class: "btn btn-leise", text: "🎲 Zufällige Kategorie", onclick: function () {
+        var neu = K.map(function (x, i) { return i; }).filter(function (i) { return weg.indexOf(i) < 0; });
+        waehle(S.mischen(neu.length ? neu : K.map(function (x, i) { return i; }))[0]);
+      } })]));
+      return;
+    }
+
+    function eintragen(ti, n) {
+      var p = Math.floor(n / je) * pj;
+      gz.erg[ti] = { n: n, p: p };
+      if (weg.indexOf(gz.kat) < 0) weg.push(gz.kat);
+      ctx.punkte(ti, p, def.titel); ctx.sichern();
+    }
+    var kat = K[gz.kat], fertig = Object.keys(gz.erg).length;
+    var link = S.stirn.link({ code: gz.code, stufe: ctx.stufe, kat: gz.kat, zeit: gz.zeit, runden: gz.runden,
+      teams: ctx.teams.map(function (t) { return t.name; }) });
+
+    var stand = h("div", { class: "stirn-stand" }, ctx.teams.map(function (t, ti) {
+      var e = gz.erg[ti], feld;
+      if (e) return h("div", { style: { "--team": t.farbe } }, [h("b", { text: t.name }), h("span", { text: e.n + " erraten → +" + e.p }),
+        h("button", { class: "btn btn-leise", text: "zurück", onclick: function () {
+          delete gz.erg[ti]; ctx.punkte(ti, -e.p, "zurück"); ctx.sichern(); ctx.neuZeichnen();
+        } })]);
+      function ok() { var n = parseInt(feld.value, 10); if (n >= 0) { eintragen(ti, n); ctx.neuZeichnen(); } }
+      feld = h("input", { type: "number", min: "0", inputmode: "numeric", placeholder: "Zahl", "aria-label": "Erraten von " + t.name });
+      feld.addEventListener("keydown", function (ev) { if (ev.key === "Enter") ok(); });
+      return h("div", { style: { "--team": t.farbe } }, [h("b", { text: t.name }), feld, h("button", { class: "btn btn-leise", text: "OK", onclick: ok })]);
+    }));
+
+    ctx.box.appendChild(h("div", { class: "stirn-start" }, [
+      h("div", { class: "stirn-qr" }, [h("div", { html: S.qr.svg(link, "QR-Code zum Stirnraten") }),
+        h("p", { class: "notiz" }, [h("a", { href: link, target: "_blank", rel: "noopener", text: "Auf diesem Gerät öffnen" })])]),
+      h("div", {}, [
+        h("h3", { text: kat.i + " " + kat.t }),
+        h("p", { class: "notiz", text: gz.runden + " Runden zu " + gz.zeit + " s · " + (je > 1 ? je + " Begriffe" : "1 Begriff") + " = " + (pj === 1 ? "1 Punkt" : pj + " Punkte") }),
+        h("div", { class: "knopf-reihe" }, [
+          fertig < ctx.teams.length ? h("button", { class: "btn btn-gross btn-primaer", text: "📷 Punkte einscannen", onclick: scannen }) : null,
+          fertig ? null : h("button", { class: "btn btn-leise", text: "Andere Kategorie", onclick: function () { gz.kat = null; ctx.sichern(); ctx.neuZeichnen(); } }),
+          fertig === ctx.teams.length ? h("button", { class: "btn btn-gross btn-primaer", text: "↻ Neue Kategorie", onclick: function () { ctx.nochmal(); } }) : null
+        ]),
+        stand
+      ])
+    ]));
+
+    function scannen() {
+      var video = h("video", { playsinline: true, muted: true }), zeile = h("p", {}), letzter = "", zuletzt = 0, kamera;
+      video.muted = true;
+      function melde(t, ok) { zeile.textContent = t; zeile.className = ok ? "ok" : ""; }
+      function nimm(text) {
+        if (text === letzter && Date.now() - zuletzt < 2500) { zuletzt = Date.now(); return; }
+        letzter = text; zuletzt = Date.now();
+        var e = S.stirn.ergebnisLesen(text), t = e && ctx.teams[e.team];
+        if (!e || !t) melde("Das ist kein Punkte-Code vom Stirnraten.");
+        else if (e.code !== gz.code) melde("Dieser Code gehört zu einem anderen Spiel.");
+        else if (gz.erg[e.team]) melde(t.name + " ist schon eingesammelt (" + gz.erg[e.team].n + ").", true);
+        else {
+          eintragen(e.team, e.n);
+          var offen = ctx.teams.filter(function (x, i) { return !gz.erg[i]; });
+          melde(t.name + ": " + e.n + " erraten, +" + gz.erg[e.team].p + (offen.length ? " · Es fehlen: " + offen.map(function (x) { return x.name; }).join(", ") : " · Alle da!"), true);
+          if (!offen.length) setTimeout(function () { if (stirnZu === zu) { zu(); ctx.neuZeichnen(); } }, 1800);
+        }
+      }
+      var overlay = h("div", { class: "stirn-scan" }, [zeile, video, h("div", { class: "knopf-reihe mitte" }, [
+        h("button", { class: "btn btn-leise", text: "Kamera wechseln", onclick: function () { kamera.wechseln(); } }),
+        h("button", { class: "btn btn-primaer", text: "Fertig", onclick: function () { zu(); ctx.neuZeichnen(); } })
+      ])]);
+      function zu() { kamera.stopp(); overlay.remove(); stirnZu = null; }
+      if (stirnZu) stirnZu();
+      document.body.appendChild(overlay);
+      kamera = S.qr.kamera(video, nimm, melde);
+      stirnZu = zu;
+      M._stirnNimm = nimm;   // fuer Tests ohne Kamera
+    }
   };
 
   S.mechaniken = M;

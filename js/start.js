@@ -63,6 +63,7 @@
   }
 
   function satzInfo(def) {
+    if (def.kategorien) return def.kategorien.length + " Kategorien";
     if (!def.saetze) return "ohne Fragen";
     var n = S.anzahlSaetze(def, z.stufe);
     if (!n) return "keine Fragen für diese Stufe";

@@ -9,7 +9,7 @@ Turnier-Web-App für Off-Topic-Spielstunden (Tim Eichhorn, LMG Uetersen). Nutzer
 - Sichtbare Texte deutsch mit Umlauten und „…“, Code-Kommentare ohne Umlaute.
 - Farben nur über CSS-Variablen. Einziges Design: **Stadion** in `css/themes.css` (`body[data-theme="stadion"]`, fest in `index.html`); keine Designauswahl (Tim, 2026-12-03).
 - Regeln je Spiel: 2–4 kurze Zeilen, keine Textblöcke (Tim erklärt mündlich).
-- Nach Änderungen `?v=` in `index.html` hochzählen.
+- Nach Änderungen `?v=` in `index.html` und `stirn.html` hochzählen.
 
 ## Datenschutz
 - `classes/` (Namenstrainer) nie ins Repo; wird nur im Browser per Ordnerauswahl gelesen.
@@ -26,6 +26,8 @@ Turnier-Web-App für Off-Topic-Spielstunden (Tim Eichhorn, LMG Uetersen). Nutzer
 | `js/mechaniken.js` | zettel, buzzer, begriffe, stirn, wahl, auftrag, platzierung, duell, frei |
 | `js/turnier.js` | Punkteleiste, Ablauf, Bühne, Punktestand, Siegerehrung |
 | `js/start.js` | Startseite: Stufe, Satz, Spielauswahl, Teams |
+| `js/stirncode.js`, `js/stirn.js`, `stirn.html`, `css/stirn.css` | Stirnraten: Inhalt der QR-Codes, Seite der Gruppe am eigenen Gerät |
+| `js/qr.js` | QR-Codes erzeugen und lesen, Kamera (aus der Spielesammlung übernommen) |
 
 ## Veröffentlichen
 GitHub-Repo `timkucz-cmyk/Spielstunde`, GitHub Pages aus `main`. Franchise-Bilder dürfen online (Tim, 2026-12-03).

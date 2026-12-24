@@ -1,0 +1,52 @@
+/* Stirnraten: Tablet der Gruppe (stirn.html) und Bausteine am Beamer */
+.stirn-seite { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.stirn-seite button { touch-action: manipulation; }
+#stirn { position: fixed; inset: 0; overflow-y: auto; padding: 18px; }
+#stirn h1 { margin: 0; font-size: clamp(36px, 8vw, 76px); line-height: 1.05; }
+#stirn .kicker, #stirn .notiz { margin: 0; font-size: 18px; }
+#stirn.stirn-mitte { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 18px; text-align: center; }
+.stirn-tipp { margin: 0; font-size: 24px; font-weight: 700; }
+.stirn-regel { margin: 0; max-width: 34em; font-size: 21px; color: var(--fg-2); }
+.stirn-teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.stirn-teams .team-btn { min-height: 64px; padding: 12px 26px; font-size: 26px; }
+.stirn-zahl { font-family: var(--schrift-titel); font-weight: 800; font-size: min(50vw, 50vh); line-height: 1; }
+#stirn.stirn-spiel { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.stirn-oben { display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: 700; }
+.stirn-uhr { font-family: var(--schrift-titel); font-weight: 800; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stirn-uhr.knapp { color: var(--fehler); }
+.stirn-feld { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.stirn-wort { max-width: 100%; text-align: center; font-family: var(--schrift-titel); font-weight: 800; line-height: 1.05; }
+.stirn-knoepfe { display: flex; justify-content: center; gap: 18px; }
+.stirn-knoepfe .btn { flex: 0 1 280px; min-height: 64px; font-size: 24px; }
+.stirn-knoepfe .btn-ok, .stirn-blitz.ok { color: var(--akzent-fg); }
+.stirn-blitz { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--schrift-titel); font-weight: 800; font-size: min(18vw, 150px); }
+.stirn-blitz.ok { background: var(--ok); }
+.stirn-blitz.weiter { background: var(--bg-3); }
+#stirn.stirn-ende { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+#stirn.stirn-ende > * { flex: none; }
+.stirn-liste { width: min(640px, 100%); border: 1px solid var(--linie); }
+.stirn-liste button { display: flex; gap: 14px; width: 100%; padding: 11px 16px; border: 0; background: var(--bg-2); color: var(--fg-3); font-size: 21px; text-align: left; }
+.stirn-liste button + button { border-top: 1px solid var(--linie); }
+.stirn-liste button.ok { color: var(--ok); }
+.stirn-liste span { width: 22px; text-align: center; }
+.stirn-qr svg { display: block; width: min(56vh, 80vw, 420px); height: auto; }
+
+/* Beamer */
+.stirn-kats { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
+.stirn-kat { display: flex; align-items: center; gap: 12px; min-height: 70px; padding: 10px 16px; border: 2px solid var(--linie); background: var(--kopf-bg); color: var(--fg); font-family: var(--schrift-titel); font-weight: 800; font-size: 22px; line-height: 1.1; text-align: left; }
+.stirn-kat:hover { border-color: var(--akzent); }
+.stirn-kat i { font-style: normal; font-size: 30px; }
+.stirn-kat small { display: block; font-family: var(--schrift); font-size: 14px; font-weight: 500; color: var(--fg-3); }
+.stirn-kat.weg { opacity: .55; }
+.stirn-start { scroll-margin-top: 16px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.stirn-start .stirn-qr svg { width: min(48vh, 400px); }
+.stirn-start > div:last-child { flex: 1 1 340px; }
+.stirn-start h3 { margin: 0 0 6px; font-size: 38px; }
+.stirn-stand { display: grid; gap: 6px; margin: 14px 0; }
+.stirn-stand > div { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 4px 14px; background: var(--kopf-bg); border-left: 8px solid var(--team); font-size: 20px; }
+.stirn-stand b { flex: 1; }
+.stirn-stand input { width: 80px; padding: 6px 8px; font-size: 18px; }
+.stirn-scan { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px; background: var(--bg); }
+.stirn-scan video { flex: 1; min-height: 0; max-width: 100%; background: var(--kopf-bg); }
+.stirn-scan p { margin: 0; font-size: 26px; font-weight: 700; text-align: center; }
+.stirn-scan p.ok { color: var(--ok); }
