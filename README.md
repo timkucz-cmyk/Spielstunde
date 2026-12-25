@@ -10,7 +10,7 @@ Altersstufe und Fragensatz wählen, Teams auslosen, dann das Turnier mit laufend
 ## Ablauf
 1. **Altersstufe:** Klasse 5–6, 7–10 oder 11–13 – die Fragen passen sich an.
 2. **Fragensatz A, B oder C:** jedes Turnier mit derselben Klasse einen neuen Satz nehmen.
-3. **Spiele wählen:** Kacheln antippen (Reihenfolge = Klickfolge), Filter nach Rubrik oder „Aus meinen Folien“. Braucht ein Spiel mehr als den Beamer, steht das Material (🧰) auf der Kachel und gesammelt unten in der Leiste.
+3. **Spiele wählen:** Kacheln antippen (Reihenfolge = Klickfolge), Filter nach Rubrik. Braucht ein Spiel mehr als den Beamer, steht das Material (🧰) auf der Kachel und gesammelt unten in der Leiste.
 4. **Teams:** Anzahl wählen, dann auslosen
    - **Nummern:** jede Person bekommt eine Nummer (z. B. in Vertretungsstunden). Geschlecht optional antippen.
    - **Klassenordner:** den Ordner `classes` des Namenstrainers wählen (wird nur im Browser gelesen).

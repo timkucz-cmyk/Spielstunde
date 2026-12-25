@@ -73,7 +73,6 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 .stufe-btn:hover { transform: translateY(-2px); }
 .stufe-btn.aktiv { border-color: var(--akzent); background: var(--bg-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--akzent) 18%, transparent); }
 .stufe-zahl { font-family: var(--schrift-titel); font-weight: 800; font-size: 40px; line-height: 1; }
-.stufe-titel { color: var(--fg-2); font-weight: 600; }
 
 .filter-reihe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .filter-knoepfe { display: flex; gap: 8px; }
@@ -85,8 +84,6 @@ h1, h2, h3, .titel, .spiel-titel { font-family: var(--schrift-titel); font-weigh
 .kachel-titel { font-family: var(--schrift-titel); font-weight: 700; font-size: 19px; line-height: 1.15; }
 .kachel-meta { display: flex; flex-direction: column; font-size: 13px; color: var(--fg-3); margin-top: auto; }
 .kachel-material { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--fg); background: color-mix(in srgb, var(--akzent) 14%, transparent); border-radius: 6px; padding: 3px 6px; margin-top: 4px; }
-.kachel-badge { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-3); }
-.kachel-badge.neu { color: var(--akzent-2); }
 .kachel-nr { position: absolute; top: -10px; left: -10px; width: 32px; height: 32px; border-radius: 50%; background: var(--akzent); color: var(--akzent-fg); display: grid; place-items: center; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
 .auswahl-leiste { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .auswahl-pille { display: inline-flex; gap: 5px; align-items: center; background: var(--bg-3); border-radius: 999px; padding: 5px 8px 5px 14px; font-size: 15px; }

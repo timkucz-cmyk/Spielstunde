@@ -15,6 +15,7 @@
     teams: [], phase: "start", filter: "alle", theme: "stadion"
   };
   Object.keys(neu).forEach(function (k) { if (z[k] === undefined) z[k] = neu[k]; });
+  if (z.filter === "folien") z.filter = "alle"; // Filter gibt es seit 25.12.2026 nicht mehr
   S.zustand = z;
 
   var klassen = [], klassenGewaehlt = {}, fehlend = {}, tauschAuswahl = null;
@@ -33,7 +34,7 @@
       box.appendChild(h("button", {
         class: "stufe-btn" + (z.stufe === s.id ? " aktiv" : ""),
         onclick: function () { z.stufe = s.id; sichern(); renderAlles(); }
-      }, [h("span", { class: "stufe-zahl", text: s.kurz }), h("span", { class: "stufe-titel", text: s.titel })]));
+      }, [h("span", { class: "stufe-zahl", text: s.titel })]));
     });
   }
 
@@ -53,7 +54,6 @@
   function renderFilter() {
     var box = el("rubrikFilter"); box.innerHTML = "";
     var rub = [["alle", "Alle", "✨"]].concat(Object.keys(S.RUBRIKEN).map(function (k) { return [k, S.RUBRIKEN[k].titel, S.RUBRIKEN[k].icon]; }));
-    rub.push(["folien", "Aus meinen Folien", "📎"]);
     rub.forEach(function (r) {
       box.appendChild(h("button", {
         class: "chip" + (z.filter === r[0] ? " aktiv" : ""),
@@ -68,19 +68,16 @@
       return def.mechanik === "buchstaben" ? (k.ab || 0) <= S.STUFEN.map(function (s) { return s.id; }).indexOf(z.stufe) : k[z.stufe];
     }).length + " Kategorien";
     if (!def.saetze) return "ohne Fragen";
-    var n = S.anzahlSaetze(def, z.stufe);
-    if (!n) return "keine Fragen für diese Stufe";
+    if (!S.anzahlSaetze(def, z.stufe)) return "keine Fragen für diese Stufe";
     var r = S.satzFuer(def, z.stufe, z.satz);
-    var buchst = S.SATZNAMEN[r.index] || "?";
-    return n + (n === 1 ? " Satz" : " Sätze") + (r.index !== z.satz ? " · nimmt " + buchst : "");
+    return r.index !== z.satz ? "nimmt Satz " + (S.SATZNAMEN[r.index] || "?") : "";
   }
 
   function renderRaster() {
     var box = el("spielRaster"); box.innerHTML = "";
     S.reihenfolge.forEach(function (id) {
       var def = S.spiele[id];
-      if (z.filter === "folien" && def.herkunft !== "folien") return;
-      if (z.filter !== "alle" && z.filter !== "folien" && def.rubrik !== z.filter) return;
+      if (z.filter !== "alle" && def.rubrik !== z.filter) return;
       var pos = z.auswahl.indexOf(id);
       var rub = S.RUBRIKEN[def.rubrik] || { icon: "🎲", titel: "" };
       var kachel = h("button", {
@@ -97,10 +94,9 @@
         h("span", { class: "kachel-titel", text: def.titel }),
         h("span", { class: "kachel-meta" }, [
           h("span", { text: "≈ " + (def.dauer || 10) + " min" }),
-          h("span", { text: satzInfo(def) })
+          satzInfo(def) ? h("span", { text: satzInfo(def) }) : null
         ]),
-        def.material ? h("span", { class: "kachel-material", title: "Material außer dem Beamer", text: "🧰 " + def.material }) : null,
-        def.herkunft === "folien" ? h("span", { class: "kachel-badge", text: "aus deinen Folien" }) : h("span", { class: "kachel-badge neu", text: "neu" })
+        def.material ? h("span", { class: "kachel-material", title: "Material außer dem Beamer", text: "🧰 " + def.material }) : null
       ]);
       box.appendChild(kachel);
     });
@@ -108,7 +104,7 @@
 
   function renderAuswahl() {
     var box = el("auswahlLeiste"); box.innerHTML = "";
-    if (!z.auswahl.length) { box.appendChild(h("p", { class: "notiz", text: "Noch kein Spiel gewählt – Kacheln antippen, die Reihenfolge ergibt sich aus der Klickfolge." })); return; }
+    if (!z.auswahl.length) { box.appendChild(h("p", { class: "notiz", text: "Kacheln antippen: Klickfolge = Reihenfolge" })); return; }
     z.auswahl.forEach(function (id, i) {
       var def = S.spiele[id]; if (!def) return;
       box.appendChild(h("span", { class: "auswahl-pille" }, [
@@ -289,7 +285,7 @@
           oninput: function () { t.name = this.value; sichern(); }
         }),
         liste,
-        !(t.mitglieder || []).length ? h("p", { class: "notiz", text: z.quelle === "ohne" ? "Teams bilden sich selbst." : "Noch nicht ausgelost." }) : null
+        !(t.mitglieder || []).length && z.quelle === "ohne" ? h("p", { class: "notiz", text: "Teams bilden sich selbst." }) : null
       ]));
     });
   }
