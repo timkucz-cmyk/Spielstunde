@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silvester – Das Familien-Board</title>
+<meta name="claude:search" content="Silvester-Spiel für drei Familienteams mit kleinen Kindern, nach dem Prinzip von Jeopardy. Teams wählen Felder mit Quizfragen, Schätzfragen, Bewegungs- und Partyspielen; das Board zählt Punkte und Zeit. Nachtblaues Spielbrett mit goldenen Zahlen, Konfetti, Siegerehrung und Kinder-Countdown.">
+<style>
+:root {
+  --nacht: #0e1a2b; --tief: #070d12; --feld: #1c3149; --linie: #35506e;
+  --hell: #eef3f5; --grau: #a9bac5; --gold: #ffd166; --karte: #fdfaf2; --tinte: #14202e;
+  --titel: "Barlow Condensed", "Bahnschrift SemiCondensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --text: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { color-scheme: dark; margin: 0; min-height: 100vh; color: var(--hell); font: 500 18px/1.4 var(--text);
+  background: linear-gradient(180deg, #0a1422, #11223a) fixed; }
+h1, h2, h3, button, .zahl { font-family: var(--titel); font-weight: 800; }
+h1, h2, h3, p { margin: 0; }
+button { min-height: 44px; touch-action: manipulation; font-size: 20px; color: var(--hell); background: var(--feld); border: 2px solid var(--linie);
+  padding: 9px 16px; cursor: pointer; }
+button:hover { border-color: var(--hell); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button.haupt { background: var(--gold); border-color: var(--gold); color: var(--tinte); }
+button:disabled { opacity: .4; cursor: default; }
+input { font: 700 20px var(--text); padding: 9px 12px; border: 2px solid var(--linie); background: var(--tief); color: var(--hell); width: 100%; min-width: 0; }
+
+/* Start */
+#start { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+#start h1 { font-size: clamp(46px, 8vw, 84px); line-height: .95; color: var(--gold); }
+#start h2 { font-size: 28px; margin: 32px 0 10px; }
+.unter { color: var(--grau); margin-top: 8px; }
+.drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.drei label { border-top: 6px solid var(--team); background: var(--tief); padding: 10px 12px 12px; display: block; }
+.wahl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.wahl button { text-align: left; font-size: 23px; line-height: 1.1; padding: 12px; }
+.wahl small { display: block; font: 500 15px/1.3 var(--text); margin-top: 5px; color: var(--grau); }
+.an, .wahl button.an { background: var(--hell); color: var(--tinte); border-color: var(--hell); }
+.wahl button.an small { color: #42535f; }
+.reihe { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#material { background: var(--tief); padding: 14px 18px; }
+.losreihe { margin-top: 28px; }
+.losreihe .haupt { font-size: 30px; padding: 12px 34px; }
+
+/* Spiel */
+#spiel { min-height: 100vh; display: flex; flex-direction: column; padding: 12px 18px; gap: 12px; }
+.kopf { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kopf h1 { font-size: 30px; flex: 1; }
+.kopf button { font-size: 17px; padding: 7px 12px; }
+#brett { flex: 1; display: flex; gap: 8px; }
+.kat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.kat h2 { background: var(--hell); color: var(--tinte); font-size: clamp(17px, 1.9vw, 27px); line-height: 1.05;
+  text-align: center; padding: 8px 4px; min-height: 92px; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }
+.kat h2 span { font-size: 1.35em; }
+.kat button { flex: 1; min-height: 58px; font-size: clamp(28px, 4.2vw, 60px); color: var(--gold); padding: 0; }
+.kat button:hover:not(:disabled) { background: #28486b; }
+.kat button.weg { background: transparent; border-color: #22364d; opacity: 1; }
+#leiste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.team { background: var(--tief); border-top: 6px solid var(--team); padding: 8px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.team h3 { font-size: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team p { font-size: 15px; color: var(--grau); }
+.team .zahl { font-size: 44px; line-height: 1; grid-row: span 2; font-variant-numeric: tabular-nums; }
+.team.dran { background: var(--team); color: var(--tief); }
+.team.dran p { color: var(--tief); font-weight: 700; }
+
+/* Karte */
+.ebene { position: fixed; inset: 0; background: rgba(5, 10, 16, .88); overflow: auto; padding: 18px; z-index: 5; display: flex; }
+.karte { margin: auto; width: min(1080px, 100%); background: var(--karte); color: var(--tinte); padding: 22px 30px 24px; }
+.karte .oben { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 18px; }
+.karte .oben b { font: 800 24px var(--titel); }
+.karte .oben span:last-child { margin-left: auto; }
+.doppelt { background: var(--gold); font: 800 26px var(--titel); padding: 8px 14px; margin-top: 12px; }
+.karte h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1; margin: 14px 0 12px; }
+.karte .frage { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.32; }
+.karte .emoji { font-size: clamp(48px, 8vw, 84px); line-height: 1.2; }
+.karte ul { margin: 12px 0 0; padding-left: 26px; font-size: clamp(20px, 2.2vw, 26px); }
+.tipp { margin-top: 12px; color: #4a5a66; }
+.karte button { background: #fff; color: var(--tinte); border-color: #9aa8b2; }
+.karte button:hover { border-color: var(--tinte); }
+.karte button.haupt { background: var(--tinte); color: #fff; border-color: var(--tinte); }
+.werkzeug { margin-top: 18px; }
+.uhr { font: 800 46px/1 var(--titel); min-width: 74px; font-variant-numeric: tabular-nums; }
+.uhr.aus { color: #b3261e; }
+.loesung { margin-top: 16px; border-left: 0; background: #e6efe4; padding: 12px 16px; font-size: clamp(21px, 2.4vw, 28px); font-weight: 700; }
+.tipps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.tipps label { font-weight: 700; font-size: 16px; }
+.tipps input { background: #fff; color: var(--tinte); }
+.wertung { margin-top: 20px; border-top: 2px solid #d8d3c4; padding-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.wertung h3 { font-size: 22px; border-top: 6px solid var(--team); padding-top: 6px; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; }
+.wertung div div { display: flex; gap: 6px; }
+.wertung button { flex: 1; padding: 9px 2px; }
+.wertung button.an { background: var(--tinte); color: #fff; border-color: var(--tinte); }
+.fuss { margin-top: 18px; justify-content: space-between; }
+
+/* Ende, Countdown */
+.gross { margin: auto; text-align: center; max-width: 900px; }
+.gross h1 { font-size: clamp(50px, 9vw, 110px); line-height: 1; color: var(--gold); }
+.gross .zaehler { font: 800 min(62vh, 60vw)/1 var(--titel); color: var(--gold); }
+.platz { background: var(--tief); border-left: 14px solid var(--team); display: flex; justify-content: space-between; gap: 20px; padding: 12px 22px; margin-top: 12px; font: 800 36px var(--titel); text-align: left; }
+.gross .reihe { justify-content: center; margin-top: 26px; }
+#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9; }
+
+@media (max-width: 760px) {
+  .drei { grid-template-columns: 1fr; }
+  .wahl { grid-template-columns: 1fr 1fr; }
+  #brett, .kat { gap: 6px; }
+  #brett { flex-direction: column; }
+  .kat { flex-direction: row; }
+  .kat h2 { width: 32%; min-height: 0; font-size: 16px; }
+  .kat button { min-height: 50px; font-size: 24px; min-width: 0; }
+  .team { grid-template-columns: 1fr; padding: 6px 8px; }
+  .team h3 { font-size: 17px; } .team p { font-size: 13px; } .team .zahl { font-size: 28px; grid-row: auto; }
+  .ebene { padding: 8px; } .karte { padding: 16px; }
+  .tipps { grid-template-columns: 1fr 1fr; }
+  .wertung { grid-template-columns: 1fr; }
+  .platz { font-size: 25px; }
+}
+</style>
+</head>
+<body>
+<main id="start"></main>
+<main id="spiel" hidden></main>
+<div id="ebene" class="ebene" role="dialog" aria-modal="true" hidden></div>
+<canvas id="konfetti"></canvas>
+
+<script>
+"use strict";
+/* ===== Inhalte =====
+   Jede Kategorie hat fuenf Felder (100 bis 500). Kurzes Spiel: Felder 100, 300, 500.
+   wer: Text oben rechts | f: Aufgabe | l: Loesung | liste: Punkte | geheim: verdeckt zeigen
+   zeit: Sekunden | mat: Material | schaetz: true = Tippfelder, zahl = feste Loesung */
+const ALLE = "Alle Teams", DRAN = "Das Team, das dran ist";
+const HALB = "Falsch? Dann dürfen die anderen Teams für halbe Punkte antworten.";
+const KATALOG = [
+  { id: "olympia", icon: "🏅", name: "Kinder-Olympia", info: "Bewegung, die Kinder sind die Stars", felder: [
+    { t: "Flamingo", wer: ALLE + " · Kinder", f: "Das Kind steht auf einem Bein. Hand halten ist erlaubt! Alle zählen laut bis 5.", tipp: "Geschafft: volle Punkte. Mit Wackeln: halbe Punkte." },
+    { t: "Socken-Basketball", wer: ALLE + " · Kinder", f: "Jedes Kind wirft 5 Sockenknäuel in den Korb, zwei große Schritte entfernt.", tipp: "Meiste Treffer: volle Punkte, Platz 2: halbe Punkte.", mat: ["5 Sockenpaare", "Wäschekorb"] },
+    { t: "Der Ballon darf nicht landen", wer: ALLE + " · Kind und Große", f: "Haltet euren Luftballon 30 Sekunden in der Luft. Auch das Kind muss ihn mindestens dreimal berühren.", tipp: "Kein Bodenkontakt: volle Punkte. Einmal gelandet: halbe Punkte.", zeit: 30, mat: ["Luftballons (aufgeblasen)"] },
+    { t: "Kuscheltier-Taxi", wer: ALLE + " · nacheinander", f: "Zwei Große tragen ein Kuscheltier auf einem Handtuch einmal um den Tisch. Das Kind läuft vorneweg und zeigt den Weg.", tipp: "Fällt es herunter, darf das Kind es wieder aufsetzen. Schnellstes Taxi: volle Punkte, Platz 2: halbe Punkte.", mat: ["Kuscheltier", "Handtuch", "Stoppuhr (Handy)"] },
+    { t: "Mumien-Alarm", wer: ALLE + " · gleichzeitig", f: "Das Kind wickelt einen Großen in Klopapier ein. Der andere Große darf helfen.", tipp: "Nur Große werden eingewickelt, das Gesicht bleibt frei. Schönste Mumie: volle Punkte, die anderen: halbe Punkte.", zeit: 60, mat: ["3 Rollen Klopapier"] }
+  ]},
+  { id: "tiere", icon: "🦁", name: "Tierisch!", info: "Geräusche, Pantomime, Hüpfen", felder: [
+    { t: "Wer macht so?", wer: DRAN + " · Kind spielt vor", f: "Ein Großer dreht sich um. Das Kind sieht die Bilder und macht nacheinander die Geräusche.", geheim: "🐮 🐱 🐶", tipp: "Alle drei erraten: volle Punkte. Zwei: halbe Punkte.", zeit: 60 },
+    { t: "Tier-Pantomime", wer: DRAN + " · Kind spielt vor", f: "Ein Großer dreht sich um. Das Kind spielt die Tiere vor, ohne Geräusche.", geheim: "🐘 🐸 🐧", tipp: "Der zweite Große darf mitspielen. Alle drei: volle Punkte. Zwei: halbe Punkte.", zeit: 60 },
+    { t: "Verkehrte Welt", wer: DRAN + " · Kind rät", f: "Jetzt rät das Kind! Es dreht sich um, die Großen spielen ihm danach die Tiere vor. Geräusche sind erlaubt.", geheim: "🦁 🐰 🐍", tipp: "Alle drei: volle Punkte. Zwei: halbe Punkte.", zeit: 60 },
+    { t: "Das große Froschhüpfen", wer: ALLE + " · Kind und ein Großer", f: "Hüpft wie Frösche durchs Zimmer: Das Kind hüpft hin, der Große hüpft zurück.", tipp: "Schnellstes Team: volle Punkte, Platz 2: halbe Punkte. Weg vorher freiräumen." },
+    { t: "Tierkonzert", wer: DRAN + " · ein Großer singt", f: "Ein Großer singt die Melodie nur mit Tierlauten (muh, miau, quak). Das Kind und der andere Große raten.", geheim: "1. Backe, backe Kuchen\n2. Bruder Jakob\n3. Hänschen klein", geheimText: true, tipp: "Alle drei: volle Punkte. Zwei: halbe Punkte.", zeit: 90 }
+  ]},
+  { id: "party", icon: "🥤", name: "Party-Action", info: "Geschicklichkeit für die Großen", felder: [
+    { t: "Flip Cup", wer: ALLE + " · Große", f: "Leerer Becher an die Tischkante, mit einem Finger hochschnippen: Er muss auf dem Kopf landen. Beide Großen müssen es einmal schaffen.", tipp: "Platz 1: volle Punkte, Platz 2: halbe Punkte.", mat: ["Plastikbecher (etwa 18)"] },
+    { t: "Becherpyramide", wer: ALLE + " · Große", f: "Baut aus 6 Bechern eine Pyramide und stapelt sie wieder ineinander. Jeder Große benutzt nur eine Hand.", tipp: "Platz 1: volle Punkte, Platz 2: halbe Punkte.", mat: ["Plastikbecher (etwa 18)"] },
+    { t: "Teebeutel-Weitwurf", wer: ALLE + " · ein Großer", f: "Schnur zwischen die Zähne, Schwung holen, loslassen! Jeder hat zwei Versuche.", tipp: "Weitester Wurf: volle Punkte, Platz 2: halbe Punkte. Die Kinder markieren die Landestelle.", mat: ["3 Teebeutel mit Schnur"] },
+    { t: "Keks-Gesicht", wer: ALLE + " · ein Großer", f: "Kopf in den Nacken, Keks auf die Stirn. Er muss ohne Hände in den Mund wandern.", tipp: "Nur für Große! Platz 1: volle Punkte, Platz 2: halbe Punkte. Fällt er herunter: neu starten.", zeit: 60, mat: ["Flache Kekse"] },
+    { t: "Ballon-Eskorte", wer: ALLE + " · nacheinander", f: "Zwei Große klemmen einen Luftballon Rücken an Rücken ein und laufen einmal um den Tisch. Das Kind geht als Eskorte voran.", tipp: "Ballon verloren: zurück zum Start. Schnellstes Team: volle Punkte, Platz 2: halbe Punkte.", mat: ["Luftballons (aufgeblasen)", "Stoppuhr (Handy)"] }
+  ]},
+  { id: "musik", icon: "🎵", name: "Musik & Tanz", info: "Stopptanz, Kissen-Insel, Choreo", felder: [
+    { t: "Stopptanz", wer: ALLE + " · alle tanzen", f: "Musik an, alle tanzen. Musik aus: einfrieren! Wer wackelt, setzt sich und klatscht weiter mit.", tipp: "Kinder haben ein Extraleben. Team mit der letzten Person: volle Punkte, zweites Team: halbe Punkte.", mat: ["Musik (Handy oder Lautsprecher)"] },
+    { t: "Kinder-Choreo", wer: ALLE + " · Kinder machen vor", f: "Das Kind vom Team, das dran ist, macht drei Bewegungen vor. Alle Großen machen sie in der richtigen Reihenfolge nach.", tipp: "Alle drei richtig: volle Punkte. Kleiner Patzer: halbe Punkte. Das Team des Kindes bekommt immer volle Punkte.", mat: ["Musik (Handy oder Lautsprecher)"] },
+    { t: "Kissen-Insel", wer: ALLE + " · ganze Teams", f: "Jedes Team hat eine Kissen-Insel. Musik aus: Alle retten sich auf die Insel, kein Fuß berührt den Boden. Nach jeder Runde wird sie kleiner.", tipp: "Kind tragen ist erlaubt. Flache Kissen oder Handtücher nehmen und jede Runde falten. Letztes Team: volle Punkte, zweites: halbe Punkte.", mat: ["3 flache Kissen oder Handtücher", "Musik (Handy oder Lautsprecher)"] },
+    { t: "Lieder mit Tieren", wer: ALLE + " · reihum", f: "Nennt reihum ein Lied, in dem ein Tier vorkommt. Nichts doppelt, 10 Sekunden pro Antwort. Wer nichts weiß, ist raus.", tipp: "Kinderlieder zählen. Letztes Team: volle Punkte, zweites: halbe Punkte.", zeit: 10 },
+    { t: "Die Silvester-Show", wer: ALLE + " · ganze Teams", f: "Erfindet zusammen einen Silvestertanz mit drei Figuren: Rakete, Wunderkerze und eine eigene. Erst üben, dann zeigen alle Teams ihren Tanz.", tipp: "Zeit gilt für das Üben. Jedes Team gibt einem anderen Team seine Stimme. Meiste Stimmen: volle Punkte, die anderen: halbe Punkte.", zeit: 90, mat: ["Musik (Handy oder Lautsprecher)"] }
+  ]},
+  { id: "wissen", icon: "🎆", name: "Silvester-Wissen", info: "Quizfragen für die Großen", felder: [
+    { t: "Der Butler", wer: DRAN, f: "Wie heißt der Butler in „Dinner for One“?", l: "James", tipp: HALB, zeit: 30 },
+    { t: "Der Namensgeber", wer: DRAN, f: "Nach wem ist Silvester benannt?", l: "Nach Papst Silvester I. Sein Gedenktag ist der 31. Dezember, sein Todestag im Jahr 335.", tipp: HALB, zeit: 30 },
+    { t: "Zwölf Glockenschläge", wer: DRAN, f: "Was essen viele Menschen in Spanien um Mitternacht, und wie viele Stück davon?", l: "Zwölf Weintrauben, eine zu jedem Glockenschlag.", tipp: "Nur ein Teil richtig: halbe Punkte. " + HALB, zeit: 30 },
+    { t: "Frühstart", wer: DRAN, f: "Auf den Linieninseln von Kiribati im Pazifik beginnt das neue Jahr zuerst. Wie spät ist es dann in Deutschland?", l: "11 Uhr vormittags am 31. Dezember. Der Unterschied beträgt 13 Stunden.", tipp: "Eine Stunde daneben: halbe Punkte. " + HALB, zeit: 45 },
+    { t: "Falsch gezählt?", wer: DRAN, f: "„Dezember“ kommt vom lateinischen Wort für „zehn“. Warum ist er trotzdem der zwölfte Monat?", l: "Das römische Jahr begann ursprünglich im März. Von dort gezählt ist der Dezember der zehnte Monat.", tipp: HALB, zeit: 45 }
+  ]},
+  { id: "schaetzen", icon: "🔢", name: "Gut geschätzt", info: "Alle tippen, das Board rechnet aus", felder: [
+    { t: "Kinderschritte", wer: ALLE, f: "Wie viele Schritte braucht das Kind vom Team, das dran ist, von einer Wand zur anderen?", tipp: "Erst tippen, dann läuft das Kind und alle zählen laut mit.", schaetz: true, einheit: "Schritte" },
+    { t: "Dinner for One", wer: ALLE, f: "Wie viele Minuten dauert „Dinner for One“ in der bekannten Fassung des NDR?", schaetz: true, zahl: 18, einheit: "Minuten", l: "Etwa 18 Minuten" },
+    { t: "Hoch hinaus", wer: ALLE, f: "Wie viele Meter hoch ist der Eiffelturm mit Antenne?", schaetz: true, zahl: 330, einheit: "Meter", l: "330 Meter" },
+    { t: "Turmbau", wer: ALLE, f: "Alle Kinder bauen zusammen einen Turm aus Bechern. Wie viele Becher stehen nach 60 Sekunden?", tipp: "Erst tippen, dann bauen. Gezählt wird, was am Ende steht.", schaetz: true, einheit: "Becher", zeit: 60, mat: ["Plastikbecher (etwa 18)"] },
+    { t: "Das ganze Jahr", wer: ALLE, f: "Wie viele Sekunden hat das Jahr 2027? Ohne Handy!", schaetz: true, zahl: 31536000, einheit: "Sekunden", l: "31.536.000 Sekunden (365 · 24 · 60 · 60)", zeit: 60 }
+  ]},
+  { id: "emoji", icon: "🧩", name: "Emoji-Rätsel", info: "Lieder, Märchen, Filme", felder: [
+    { t: "Welches Kinderlied?", wer: ALLE + " · Kinder zuerst", emoji: "🦆🦆🦆🌊", f: "Wer es weiß, ruft den Titel.", l: "Alle meine Entchen", tipp: "Schnellstes Team: volle Punkte. Danach singen alle, und jedes Team, das mitsingt, bekommt halbe Punkte." },
+    { t: "Welches Märchen?", wer: ALLE, emoji: "👧🔴👵🐺", f: "Wer es weiß, steht auf.", l: "Rotkäppchen", tipp: HALB },
+    { t: "Welcher Film?", wer: ALLE, emoji: "🐠🔍🌊🐢", f: "Wer es weiß, steht auf.", l: "Findet Nemo", tipp: HALB },
+    { t: "Welcher Film?", wer: ALLE, emoji: "👴🎈🏠☁️", f: "Wer es weiß, steht auf.", l: "Oben", tipp: HALB },
+    { t: "Welcher Film?", wer: ALLE, emoji: "🐀👨‍🍳🍲🗼", f: "Wer es weiß, steht auf.", l: "Ratatouille", tipp: HALB }
+  ]},
+  { id: "duo", icon: "👯", name: "Duo-Check", info: "Wie gut kennt ihr euch?", felder: [
+    { t: "Ich oder du?", wer: DRAN + " · zwei Große", f: "Stellt euch Rücken an Rücken. Auf „drei“ zeigt jeder: Daumen auf sich selbst oder nach hinten.", liste: ["Wer schläft heute zuerst ein?", "Wer verlegt öfter das Handy?", "Wer nascht heimlich?", "Wer singt lauter im Auto?", "Wer braucht länger im Bad?"], tipp: "4 Übereinstimmungen: volle Punkte. 3: halbe Punkte." },
+    { t: "Kinder-Orakel", wer: DRAN + " · Kind antwortet", f: "Die Großen schreiben auf, was ihr Kind antworten wird. Dann wird das Kind gefragt.", liste: ["Was ist das leckerste Essen der Welt?", "Wie alt sind deine Großen?", "Was machen die Großen, wenn du schläfst?"], tipp: "2 Treffer: volle Punkte. 1 Treffer: halbe Punkte.", mat: ["Zettel und Stifte"] },
+    { t: "Gedankenübertragung", wer: DRAN + " · zwei Große", f: "Auf „drei“ sagt ihr gleichzeitig ein Wort. Es muss dasselbe sein!", liste: ["Etwas Rotes", "Ein Partysnack", "Ein Urlaubsland", "Ein Tier im Zoo", "Etwas aus dem Kühlschrank"], tipp: "3 Treffer: volle Punkte. 2 Treffer: halbe Punkte." },
+    { t: "Rückenpost", wer: DRAN + " · zwei Große", f: "Einer dreht sich um. Der andere malt ihm die Bilder mit dem Finger auf den Rücken.", geheim: "🏠 🐟 ⛄", tipp: "Alle drei erraten: volle Punkte. Zwei: halbe Punkte.", zeit: 90 },
+    { t: "Unser 2026", wer: DRAN + " · zwei Große", f: "Spielt euch gegenseitig einen gemeinsamen Moment aus diesem Jahr vor. Ohne Worte! Jeder ist einmal dran.", tipp: "Beide erraten: volle Punkte. Einer: halbe Punkte.", zeit: 90 }
+  ]}
+];
+const FARBEN = ["#ff7a59", "#3ddc84", "#4cc9f0"];
+const SCHLUESSEL = "silvester_board_v1";
+
+/* ===== Zustand ===== */
+const neu = () => ({ laeuft: false, namen: ["Team Rakete", "Team Konfetti", "Team Wunderkerze"],
+  kats: ["olympia", "tiere", "party", "musik", "wissen", "schaetzen"], lang: false,
+  punkte: [0, 0, 0], dran: 0, weg: {}, doppelt: [], verlauf: [] });
+let S = neu();
+try { const alt = JSON.parse(localStorage.getItem(SCHLUESSEL)); if (alt && alt.punkte) S = Object.assign(neu(), alt); } catch (e) {}
+const speichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const reihen = () => S.lang ? [0, 1, 2, 3, 4] : [0, 2, 4];
+const katalog = () => KATALOG.filter(k => S.kats.includes(k.id));
+const alleFelder = () => katalog().flatMap(k => reihen().map(i => k.id + "-" + i));
+const zahlText = n => n.toLocaleString("de-DE");
+
+/* Elemente bauen; Text immer als textContent */
+function el(tag, attr, ...kinder) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr || {})) {
+    if (k === "klick") e.addEventListener("click", v);
+    else if (k === "team") e.style.setProperty("--team", FARBEN[v]);
+    else if (typeof v === "boolean") e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...kinder.filter(x => x !== null && x !== undefined && x !== false));
+  return e;
+}
+
+/* ===== Startseite ===== */
+function zeigeStart() {
+  $("spiel").hidden = true; $("start").hidden = false;
+  const n = alleFelder().length;
+  const material = [...new Set(katalog().flatMap(k => reihen().flatMap(i => k.felder[i].mat || [])))];
+  if (katalog().some(k => k.id === "schaetzen")) material.push("Zettel und Stifte");
+  $("start").replaceChildren(
+    el("h1", {}, "Silvester-Board"),
+    el("p", { class: "unter" }, "Reihum wählt ein Team ein Feld. Es gibt keine Minuspunkte. Will ein Kind nicht, springt ein Großer ein."),
+    el("h2", {}, "Teams"),
+    el("div", { class: "drei" }, ...S.namen.map((name, i) => {
+      const feld = el("input", { value: name, maxlength: "24", "aria-label": "Name von Team " + (i + 1) });
+      feld.addEventListener("input", () => { S.namen[i] = feld.value.trim() || "Team " + (i + 1); speichern(); });
+      return el("label", { team: i }, "Team " + (i + 1), feld);
+    })),
+    el("h2", {}, "Länge"),
+    el("div", { class: "reihe" }, ...[["Kurz: 3 Felder je Kategorie", false], ["Lang: 5 Felder je Kategorie", true]].map(([t, w]) =>
+      el("button", { class: S.lang === w ? "an" : "", "aria-pressed": String(S.lang === w), klick: () => { S.lang = w; speichern(); zeigeStart(); } }, t))),
+    el("h2", {}, "Kategorien"),
+    el("div", { class: "wahl" }, ...KATALOG.map(k => {
+      const an = S.kats.includes(k.id);
+      return el("button", { class: an ? "an" : "", "aria-pressed": String(an), klick: () => {
+        S.kats = an ? S.kats.filter(x => x !== k.id) : [...S.kats, k.id]; speichern(); zeigeStart(); } },
+        k.icon + " " + k.name, el("small", {}, k.info));
+    })),
+    el("p", { class: "unter" }, n + " Felder" + (n % 3 ? ". Tipp: Mit 3 oder 6 Kategorien ist jedes Team gleich oft dran." : ", jedes Team ist " + n / 3 + "-mal dran.")),
+    el("h2", {}, "Bereitlegen"),
+    el("p", { id: "material" }, [...new Set(material)].join(" · ") || "Kein Material nötig"),
+    el("p", { class: "unter" }, "Geplatzte Ballons sofort aufsammeln: Die Reste sind für kleine Kinder gefährlich."),
+    el("div", { class: "reihe losreihe" },
+      el("button", { class: "haupt", disabled: n === 0, klick: starten }, "Spiel starten"),
+      el("button", { klick: countdown }, "Kinder-Countdown"))
+  );
+}
+function starten() {
+  const f = alleFelder().sort(() => Math.random() - .5);
+  Object.assign(S, { laeuft: true, punkte: [0, 0, 0], dran: 0, weg: {}, verlauf: [], doppelt: f.slice(0, 2) });
+  speichern(); zeigeSpiel(); scrollTo(0, 0);
+}
+
+/* ===== Brett ===== */
+function zeigeSpiel() {
+  $("start").hidden = true; $("spiel").hidden = false;
+  const fertig = alleFelder().every(f => S.weg[f]);
+  $("spiel").replaceChildren(
+    el("div", { class: "kopf" }, el("h1", {}, "🎆 Silvester-Board"),
+      el("button", { disabled: !S.verlauf.length, klick: rueckgaengig }, "Rückgängig"),
+      el("button", { klick: countdown }, "Kinder-Countdown"),
+      el("button", { class: fertig ? "haupt" : "", klick: ehrung }, "Siegerehrung"),
+      el("button", { klick: neuesSpiel }, "Neues Spiel")),
+    el("div", { id: "brett" }, ...katalog().map(k => el("section", { class: "kat" },
+      el("h2", {}, el("span", {}, k.icon), k.name),
+      ...reihen().map(i => { const id = k.id + "-" + i, w = (i + 1) * 100;
+        return el("button", { class: S.weg[id] ? "weg" : "", disabled: !!S.weg[id], "aria-label": k.name + " " + w + (S.weg[id] ? ", gespielt" : ""), klick: () => oeffne(k, i) }, S.weg[id] ? "" : String(w)); })))),
+    el("div", { id: "leiste" }, ...S.namen.map((name, i) => el("div", { class: "team" + (i === S.dran && !fertig ? " dran" : ""), team: i },
+      el("h3", {}, name), el("span", { class: "zahl" }, String(S.punkte[i])), el("p", {}, i === S.dran && !fertig ? "wählt ein Feld" : "\u00a0"))))
+  );
+}
+/* Eigene Rueckfrage: confirm() ist online im eingebetteten Rahmen gesperrt */
+function neuesSpiel() {
+  $("ebene").setAttribute("aria-label", "Neues Spiel");
+  $("ebene").replaceChildren(el("div", { class: "karte" }, el("h2", {}, "Dieses Spiel beenden?"),
+    el("p", { class: "frage" }, "Der Punktestand geht verloren."),
+    el("div", { class: "reihe fuss" }, el("button", { klick: schliesse }, "Weiterspielen"),
+      el("button", { class: "haupt", klick: () => { S.laeuft = false; speichern(); schliesse(); zeigeStart(); } }, "Spiel beenden"))));
+  $("ebene").hidden = false;
+}
+function rueckgaengig() {
+  const v = S.verlauf.pop(); if (!v) return;
+  S.punkte = v.punkte; S.dran = v.dran; delete S.weg[v.feld]; speichern(); zeigeSpiel();
+}
+
+/* ===== Karte ===== */
+let takt = null;
+const stoppe = () => { clearInterval(takt); takt = null; };
+function schliesse() { stoppe(); $("ebene").hidden = true; $("ebene").replaceChildren(); }
+
+function oeffne(kat, i) {
+  const a = kat.felder[i], id = kat.id + "-" + i, dop = S.doppelt.includes(id);
+  const wert = (i + 1) * 100 * (dop ? 2 : 1), vergabe = [0, 0, 0];
+  if (dop) konfetti();
+
+  const wertung = el("div", { class: "wertung" });
+  const zeigeWertung = () => wertung.replaceChildren(...S.namen.map((name, t) => el("div", {}, el("h3", { team: t }, name),
+    el("div", {}, ...[0, wert / 2, wert].map(p => el("button", { class: vergabe[t] === p ? "an" : "", "aria-pressed": String(vergabe[t] === p),
+      klick: () => { vergabe[t] = p; zeigeWertung(); } }, p ? "+" + p : "0"))))));
+  zeigeWertung();
+
+  const loesung = a.l && el("p", { class: "loesung", hidden: true }, a.l);
+  const geheim = a.geheim && el("p", { class: a.geheimText ? "frage" : "emoji", hidden: true, style: "white-space:pre-line" }, a.geheim);
+  const knoepfe = el("div", { class: "reihe werkzeug" });
+  if (geheim) { const b = el("button", { klick: () => { geheim.hidden = !geheim.hidden; b.textContent = geheim.hidden ? "Geheim: zeigen" : "Wieder verdecken"; } }, "Geheim: zeigen"); knoepfe.append(b); }
+  if (a.zeit) knoepfe.append(...uhr(a.zeit));
+
+  let tipps = null;
+  if (a.schaetz) {
+    const zahlFeld = () => el("input", { inputmode: "numeric", autocomplete: "off" });
+    const felder = S.namen.map(zahlFeld), echt = a.zahl ? null : zahlFeld();
+    const lies = e => { const t = e.value.replace(/[.\s]/g, "").replace(",", "."); return t === "" || isNaN(t) ? null : Number(t); };
+    const meldung = el("p", { class: "tipp", role: "status" });
+    tipps = el("div", {}, el("div", { class: "tipps" }, ...felder.map((e, t) => el("label", {}, S.namen[t], e)),
+      echt && el("label", {}, "Ergebnis (" + a.einheit + ")", echt)), meldung);
+    knoepfe.append(el("button", { class: "haupt", klick: () => {
+      const ziel = a.zahl || lies(echt), werte = felder.map(lies);
+      if (ziel === null || werte.every(w => w === null)) { meldung.textContent = ziel === null ? "Bitte zuerst das Ergebnis eintragen." : "Bitte zuerst die Tipps eintragen."; return; }
+      const abst = werte.map(w => w === null ? Infinity : Math.abs(w - ziel));
+      const stufen = [...new Set(abst.filter(isFinite))].sort((x, y) => x - y);
+      abst.forEach((d, t) => { vergabe[t] = d === stufen[0] ? wert : d === stufen[1] ? wert / 2 : 0; });
+      meldung.textContent = "Abstand: " + abst.map((d, t) => S.namen[t] + " " + (isFinite(d) ? zahlText(d) : "ohne Tipp")).join(" · ");
+      if (loesung) loesung.hidden = false; zeigeWertung();
+    } }, "Auflösen"));
+  } else if (loesung) knoepfe.append(el("button", { class: "haupt", klick: () => { loesung.hidden = false; } }, "Lösung zeigen"));
+
+  const karte = el("div", { class: "karte" },
+    el("div", { class: "oben" }, el("b", {}, kat.icon + " " + kat.name + " · " + wert), el("span", {}, a.wer)),
+    dop && el("p", { class: "doppelt" }, "🎉 Konfetti-Feld: doppelte Punkte!"),
+    el("h2", {}, a.t),
+    a.emoji && el("p", { class: "emoji" }, a.emoji),
+    el("p", { class: "frage" }, a.f),
+    a.liste && el("ul", {}, ...a.liste.map(x => el("li", {}, x))),
+    geheim, tipps, knoepfe, loesung,
+    el("p", { class: "tipp" }, a.schaetz ? (a.tipp ? a.tipp + " " : "") + "Am nächsten dran: volle Punkte, Platz 2: halbe Punkte." : a.tipp),
+    wertung,
+    el("div", { class: "reihe fuss" }, el("button", { klick: schliesse }, "Zurück zum Board"),
+      el("button", { class: "haupt", klick: () => {
+        S.verlauf.push({ feld: id, punkte: [...S.punkte], dran: S.dran });
+        S.punkte = S.punkte.map((p, t) => p + vergabe[t]); S.weg[id] = true; S.dran = (S.dran + 1) % 3;
+        speichern(); schliesse(); zeigeSpiel();
+      } }, "Punkte eintragen und weiter")));
+  $("ebene").setAttribute("aria-label", a.t);
+  $("ebene").replaceChildren(karte); $("ebene").hidden = false; $("ebene").scrollTop = 0;
+}
+
+function uhr(sek) {
+  let rest = sek;
+  const anzeige = el("span", { class: "uhr", role: "timer" }, String(sek));
+  const start = el("button", { klick: () => {
+    if (takt) { stoppe(); start.textContent = "Weiter"; return; }
+    if (rest <= 0) setze();
+    ton(660, .08); start.textContent = "Pause";
+    const ende = Date.now() + rest * 1000;
+    takt = setInterval(() => {
+      const r = Math.max(0, Math.ceil((ende - Date.now()) / 1000));
+      if (r === rest) return;
+      rest = r; anzeige.textContent = rest;
+      if (rest > 0 && rest <= 3) ton(520, .1);
+      if (rest === 0) { stoppe(); ton(330, .7); anzeige.classList.add("aus"); start.textContent = "Nochmal"; }
+    }, 100);
+  } }, "Zeit starten");
+  const setze = () => { stoppe(); rest = sek; anzeige.textContent = sek; anzeige.classList.remove("aus"); start.textContent = "Zeit starten"; };
+  return [anzeige, start, el("button", { klick: setze }, "Zurücksetzen")];
+}
+
+/* ===== Siegerehrung und Countdown ===== */
+function ehrung() {
+  const folge = S.namen.map((name, t) => ({ name, t, p: S.punkte[t] })).sort((a, b) => b.p - a.p);
+  $("ebene").setAttribute("aria-label", "Siegerehrung");
+  $("ebene").replaceChildren(el("div", { class: "gross" }, el("h1", {}, "Siegerehrung"),
+    ...folge.map(x => el("div", { class: "platz", team: x.t }, el("span", {}, (1 + folge.filter(y => y.p > x.p).length) + ". " + x.name), el("span", {}, String(x.p)))),
+    el("p", { class: "frage", style: "margin-top:22px;font-size:26px" }, "Und alle Kinder bekommen Gold: einmal großer Applaus! 🥇"),
+    el("div", { class: "reihe" }, el("button", { klick: schliesse }, "Zurück zum Board"), el("button", { class: "haupt", klick: countdown }, "Kinder-Countdown"))));
+  $("ebene").hidden = false; konfetti();
+}
+function countdown() {
+  schliesse();
+  let n = 10;
+  const z = el("p", { class: "zaehler", "aria-live": "assertive" }, "10");
+  const box = el("div", { class: "gross" }, z, el("div", { class: "reihe" }, el("button", { klick: schliesse }, "Schließen")));
+  $("ebene").setAttribute("aria-label", "Kinder-Countdown");
+  $("ebene").replaceChildren(box); $("ebene").hidden = false; ton(520, .12);
+  takt = setInterval(() => {
+    n--;
+    if (n > 0) { z.textContent = n; ton(520, .12); return; }
+    stoppe(); [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => ton(f, .35), i * 130));
+    box.replaceChildren(el("h1", {}, "Frohes neues Jahr!"), el("p", { style: "font-size:min(24vw,190px);line-height:1.2" }, "🎆🎉🎆"),
+      el("div", { class: "reihe" }, el("button", { klick: countdown }, "Nochmal!"), el("button", { class: "haupt", klick: schliesse }, "Schließen")));
+    konfetti();
+  }, 1000);
+}
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("ebene").hidden) schliesse(); });
+
+/* ===== Ton und Konfetti ===== */
+let audio = null;
+function ton(hz, dauer) {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.value = hz; o.type = "triangle"; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dauer);
+  } catch (e) {}
+}
+let lauf = 0;
+function konfetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("konfetti"), x = c.getContext("2d"), nr = ++lauf, start = performance.now();
+  c.width = innerWidth; c.height = innerHeight;
+  const farben = [...FARBEN, "#ffd166", "#ffffff"];
+  const teile = Array.from({ length: 150 }, (_, i) => ({ x: Math.random() * c.width, y: -Math.random() * c.height * .7, v: 180 + Math.random() * 260, d: Math.random() * 6, g: 7 + Math.random() * 9, f: farben[i % 5] }));
+  (function bild(jetzt) {
+    if (nr !== lauf) return;
+    const t = Math.max(0, (jetzt - start) / 1000); x.clearRect(0, 0, c.width, c.height);
+    if (t > 5) return;
+    for (const p of teile) { x.save(); x.translate(p.x + Math.sin(t * 2 + p.d) * 26, p.y + p.v * t); x.rotate(t * 3 + p.d); x.fillStyle = p.f; x.fillRect(-p.g / 2, -p.g / 4, p.g, p.g / 2); x.restore(); }
+    requestAnimationFrame(bild);
+  })(start);
+}
+
+S.laeuft ? zeigeSpiel() : zeigeStart();
+</script>
+</body>
+</html>
